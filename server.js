@@ -21,6 +21,9 @@ const alumniRoute = require("./routes/alumniRoute");
 
 app.use("/api/alumni", alumniRoute);
 
+const pathwayRoute = require("./routes/pathWayRoute");
+app.use("/api/pathway", pathwayRoute);
+
 const mentorshipRoute = require("./routes/mentershipRoute");
 app.use("/api/mentorship", mentorshipRoute);
 const PORT = 5000;
@@ -38,6 +41,10 @@ app.get("/api/protected", protect, (req, res) => {
 
 const userRoutes = require("./routes/userRoute");
 app.use("/api/users", userRoutes);
+
+// admin routes
+const adminRoutes = require("./routes/adminRoutes");
+app.use("/api/admin", adminRoutes);
 
 app.get("/", (req, res) => {
   res.json({
