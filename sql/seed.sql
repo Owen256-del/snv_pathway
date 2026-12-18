@@ -156,3 +156,165 @@ VALUES
 -- (student_id, alumni_id, message)
 -- VALUES
 -- ($1, $2, $3);
+
+INSERT INTO learning_resources
+(title, description, resource_type, url, career_id, skill_id)
+
+SELECT v.title, v.description, v.resource_type,
+       v.url, v.career_id, v.skill_id
+FROM (VALUES
+
+-- DATA ANALYST (Career 1)
+('Excel Training',
+ 'Learn spreadsheet formulas, data cleaning, charts and pivot tables.',
+ 'Course', 'https://support.microsoft.com/en-us/excel', 1, 2),
+
+('SQLBolt Interactive Lessons',
+ 'Learn SQL queries, filtering, joins and database operations.',
+ 'Tutorial', 'https://sqlbolt.com/', 1, 3),
+
+('Python for Data Analysis',
+ 'Learn Python programming and data analysis using practical examples.',
+ 'Course', 'https://www.kaggle.com/learn/python', 1, 4),
+
+-- RESEARCH SCIENTIST (Career 2)
+('Introduction to Statistics',
+ 'Study descriptive statistics, probability and statistical inference.',
+ 'Course', 'https://www.openintro.org/book/os/', 2, 5),
+
+('Python Official Tutorial',
+ 'Learn Python fundamentals for scientific computing and research.',
+ 'Documentation', 'https://docs.python.org/3/tutorial/', 2, 4),
+
+('WHO Laboratory Biosafety Manual',
+ 'Understand laboratory safety principles and good laboratory practices.',
+ 'Guideline', 'https://www.who.int/publications/i/item/9789240011311', 2, 7),
+
+-- ENVIRONMENTAL CONSULTANT (Career 3)
+('QGIS Training Manual',
+ 'Learn geographic information systems and spatial data analysis.',
+ 'Course', 'https://docs.qgis.org/latest/en/docs/training_manual/', 3, 8),
+
+('UNEP Environmental Resources',
+ 'Explore environmental research, assessments and sustainability resources.',
+ 'Documentation', 'https://www.unep.org/resources', 3, 6),
+
+('Introduction to Statistics',
+ 'Develop statistical skills for environmental data interpretation.',
+ 'Course', 'https://www.openintro.org/book/os/', 3, 5),
+
+-- AGRONOMIST (Career 4)
+('FAO E-Learning Academy',
+ 'Explore agricultural production, food systems and sustainable farming courses.',
+ 'Course', 'https://elearning.fao.org/', 4, 6),
+
+('QGIS Training Manual',
+ 'Learn how to map agricultural land and analyse geographical information.',
+ 'Course', 'https://docs.qgis.org/latest/en/docs/training_manual/', 4, 8),
+
+('Excel Training',
+ 'Learn to organize agricultural data and build useful spreadsheets.',
+ 'Course', 'https://support.microsoft.com/en-us/excel', 4, 2),
+
+-- FOOD SAFETY SPECIALIST (Career 5)
+('WHO Food Safety',
+ 'Understand foodborne diseases, food hygiene and food safety principles.',
+ 'Guideline', 'https://www.who.int/health-topics/food-safety', 5, 7),
+
+('Codex Alimentarius',
+ 'Explore international food standards and food safety guidelines.',
+ 'Documentation', 'https://www.fao.org/fao-who-codexalimentarius/en/', 5, 6),
+
+('Excel Training',
+ 'Learn to organize inspection records and analyse food safety data.',
+ 'Course', 'https://support.microsoft.com/en-us/excel', 5, 2)
+
+) AS v(title, description, resource_type, url, career_id, skill_id)
+
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM learning_resources lr
+    WHERE lr.title = v.title
+      AND lr.career_id = v.career_id
+);
+
+INSERT INTO practical_projects
+(title, description, difficulty, instructions, career_id, skill_id)
+
+SELECT v.title, v.description, v.difficulty,
+       v.instructions, v.career_id, v.skill_id
+FROM (VALUES
+
+-- DATA ANALYST
+('Sales Data Analysis',
+ 'Analyse a sales dataset and identify important business trends.',
+ 'Beginner',
+ 'Obtain a sample sales dataset. Clean the data, calculate total sales, identify top products and present your findings using charts.',
+ 1, 1),
+
+('Customer Database Analysis',
+ 'Use SQL to investigate customer purchasing behaviour.',
+ 'Intermediate',
+ 'Create or obtain a customer database. Write SQL queries using SELECT, WHERE, GROUP BY and JOIN to answer business questions.',
+ 1, 3),
+
+-- RESEARCH SCIENTIST
+('Scientific Data Analysis',
+ 'Analyse a sample scientific dataset and interpret the results.',
+ 'Intermediate',
+ 'Find a suitable scientific dataset. Calculate descriptive statistics, create visualizations and write a short interpretation of the findings.',
+ 2, 5),
+
+('Laboratory Research Report',
+ 'Prepare a structured report based on a simulated laboratory experiment.',
+ 'Beginner',
+ 'Choose a suitable experiment, document its methodology, organize observations and produce a scientific report.',
+ 2, 7),
+
+-- ENVIRONMENTAL CONSULTANT
+('Environmental Mapping Project',
+ 'Create a geographical map showing an environmental issue.',
+ 'Intermediate',
+ 'Use QGIS to obtain geographical data, create thematic maps and explain the environmental patterns you identify.',
+ 3, 8),
+
+('Environmental Impact Study',
+ 'Investigate the potential environmental impact of a development project.',
+ 'Advanced',
+ 'Choose a proposed development, identify environmental risks, collect relevant information and prepare an impact assessment report.',
+ 3, 6),
+
+-- AGRONOMIST
+('Agricultural Land Mapping',
+ 'Map agricultural land and analyse its characteristics.',
+ 'Intermediate',
+ 'Use QGIS to map a selected agricultural area and identify land-use patterns and potential agricultural zones.',
+ 4, 8),
+
+('Crop Production Analysis',
+ 'Analyse crop production data and identify productivity trends.',
+ 'Beginner',
+ 'Use Excel to organize crop production data, calculate average yields and compare productivity across different periods.',
+ 4, 2),
+
+-- FOOD SAFETY SPECIALIST
+('Food Safety Inspection Report',
+ 'Develop a food safety inspection report for a simulated food business.',
+ 'Beginner',
+ 'Create an inspection checklist, identify potential hygiene risks and document recommendations for improvement.',
+ 5, 7),
+
+('Food Quality Data Analysis',
+ 'Analyse food quality records and identify possible safety concerns.',
+ 'Intermediate',
+ 'Organize sample quality inspection data, calculate relevant statistics and present your findings in a report.',
+ 5, 5)
+
+) AS v(title, description, difficulty, instructions, career_id, skill_id)
+
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM practical_projects pp
+    WHERE pp.title = v.title
+      AND pp.career_id = v.career_id
+);

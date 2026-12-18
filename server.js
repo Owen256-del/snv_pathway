@@ -46,6 +46,14 @@ app.use("/api/users", userRoutes);
 const adminRoutes = require("./routes/adminRoutes");
 app.use("/api/admin", adminRoutes);
 
+const fieldsRoutes = require("./routes/fieldsRoutes");
+
+app.use("/api/fields", fieldsRoutes);
+
+app.use("/api/build", require("./routes/buildRoutes"));
+
+app.use("/api/experiences", require("./routes/experienceRoutes"));
+
 app.get("/", (req, res) => {
   res.json({
     message: "SNV Pathway API is running 🚀",

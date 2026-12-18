@@ -83,7 +83,7 @@ WHERE users.id = $1`,
         alumni.id,
         alumni.name,
         alumni.graduation_year,
-        alumni.currentrole,
+        alumni.current_role AS currentrole,
         alumni.organization,
         alumni.country,
         alumni.bio,
@@ -91,7 +91,8 @@ WHERE users.id = $1`,
      FROM alumni
      JOIN alumni_careers
         ON alumni.id = alumni_careers.alumni_id
-     WHERE alumni_careers.career_id = $1`,
+     WHERE alumni_careers.career_id = $1
+       AND alumni.archived_at IS NULL`,
       [career.career_id],
     );
 
