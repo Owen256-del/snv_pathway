@@ -5,6 +5,34 @@ import { apiRequest } from "./api.js";
 const registerForm = document.querySelector("#registerForm");
 const loginForm = document.querySelector("#loginForm");
 
+document.querySelectorAll("[data-password-toggle]").forEach((toggle) => {
+  const passwordInput = document.getElementById(
+    toggle.getAttribute("aria-controls"),
+  );
+  const eyeOpen = toggle.querySelector("[data-eye-open]");
+  const eyeClosed = toggle.querySelector("[data-eye-closed]");
+
+  toggle.addEventListener("click", () => {
+    const showPassword = passwordInput.type === "password";
+    passwordInput.type = showPassword ? "text" : "password";
+    toggle.setAttribute(
+      "aria-label",
+      showPassword ? "Hide password" : "Show password",
+    );
+    toggle.setAttribute("aria-pressed", String(showPassword));
+    eyeOpen.hidden = showPassword;
+    eyeClosed.hidden = !showPassword;
+  });
+
+  toggle.closest("form").addEventListener("reset", () => {
+    passwordInput.type = "password";
+    toggle.setAttribute("aria-label", "Show password");
+    toggle.setAttribute("aria-pressed", "false");
+    eyeOpen.hidden = false;
+    eyeClosed.hidden = true;
+  });
+});
+
 function showMessage(elementId, message, type = "danger") {
   const element = document.querySelector(`#${elementId}`);
 

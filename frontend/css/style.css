@@ -546,3 +546,46 @@ main h1 {
 .topic-assessment-item {
   background: #fff;
 }
+
+.password-input-wrapper {
+  position: relative;
+}
+
+.password-input-wrapper .form-control {
+  padding-right: 3rem;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.125rem;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  place-items: center;
+  color: #64748b;
+  background: transparent;
+  border: 0;
+  border-radius: 0.375rem;
+  transform: translateY(-50%);
+  touch-action: manipulation;
+}
+
+.password-toggle:hover {
+  color: #0f766e;
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid var(--bs-primary);
+  outline-offset: -3px;
+}
+
+.password-toggle svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+}
