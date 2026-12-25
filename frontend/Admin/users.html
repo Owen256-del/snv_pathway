@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User management | SNV Pathway</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body class="bg-light" data-admin-page="users">
+    <div id="adminNavigation"></div>
+    <main class="admin-main container-fluid py-4 py-lg-5">
+      <header class="admin-page-header mb-4">
+        <div><p class="small fw-semibold text-primary text-uppercase mb-2">Administration / Users</p><h1 class="fw-bold mb-2">User management</h1><p class="text-secondary mb-0">Find accounts, update contact details, and manage student, alumni, and admin roles.</p></div>
+      </header>
+      <div id="adminMessage" class="d-none mb-4" role="status" aria-live="polite"></div>
+      <section id="adminAccessDenied" class="d-none" aria-live="polite"></section>
+      <section id="adminPageContent" class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-3">
+            <div><h2 class="h5 fw-bold mb-1">All users</h2><p class="small text-secondary mb-0">Use search and role filters to find an account.</p></div>
+            <div class="d-flex flex-wrap gap-2">
+              <input id="userSearch" type="search" class="form-control form-control-sm" placeholder="Search name or email" aria-label="Search users by name or email" />
+              <select id="userRoleFilter" class="form-select form-select-sm" aria-label="Filter users by role">
+                <option value="">All roles</option><option value="student">Students</option><option value="alumni">Alumni</option><option value="admin">Admins</option><option value="superadmin">Superadmins</option>
+              </select>
+            </div>
+          </div>
+          <div id="usersStatus" class="small text-secondary mb-2" role="status"></div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead><tr><th scope="col">User</th><th scope="col">Role</th><th scope="col">Field</th><th scope="col">Career</th><th scope="col">Joined</th><th scope="col" class="text-end">Actions</th></tr></thead>
+              <tbody id="usersTable"><tr><td colspan="6" class="text-secondary">Loading users...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal fade" id="userModal" tabindex="-1" aria-labelledby="userModalTitle" aria-hidden="true">
+      <div class="modal-dialog"><form class="modal-content" id="userForm">
+        <div class="modal-header"><h2 class="modal-title fs-5" id="userModalTitle">Edit user</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body">
+          <input type="hidden" id="userId" />
+          <div class="mb-3"><label for="userName" class="form-label">Name</label><input id="userName" class="form-control" maxlength="100" required /></div>
+          <div><label for="userEmail" class="form-label">Email</label><input id="userEmail" type="email" class="form-control" maxlength="150" required /></div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Save user</button></div>
+      </form></div>
+    </div>
+    <div class="modal fade" id="demoteAdminModal" tabindex="-1" aria-labelledby="demoteAdminModalTitle" aria-hidden="true">
+      <div class="modal-dialog"><form class="modal-content" id="demoteAdminForm">
+        <div class="modal-header"><h2 class="modal-title fs-5" id="demoteAdminModalTitle">Remove admin access</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body">
+          <input type="hidden" id="demoteAdminUserId" />
+          <p>Choose the account role for <strong id="demoteAdminUserName"></strong> after admin access is removed.</p>
+          <div class="mb-3"><label for="demoteAdminTargetRole" class="form-label">New role</label><select id="demoteAdminTargetRole" class="form-select" required></select></div>
+          <p id="demoteAdminProfileNote" class="small text-secondary mb-0"></p>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-danger">Remove admin access</button></div>
+      </form></div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="admin.js"></script>
+  </body>
+</html>

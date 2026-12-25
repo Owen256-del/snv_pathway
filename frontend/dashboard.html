@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Dashboard | SNV Pathway</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body class="bg-light">
+    <!-- Navigation -->
+    <div id="appNavbar"></div>
+
+    <main class="container py-5">
+      <!-- Welcome -->
+      <section class="mb-4">
+        <h1 id="welcomeHeading" class="fw-bold">Loading your dashboard...</h1>
+
+        <p class="text-secondary mb-0">
+          Your journey from your SNV degree to your next opportunity starts
+          here.
+        </p>
+      </section>
+
+      <section
+        id="nextStepsSection"
+        class="card border-0 shadow-sm mb-4"
+        aria-labelledby="nextStepsHeading"
+      >
+        <div class="card-body p-4 p-lg-5">
+          <div
+            class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4"
+          >
+            <div>
+              <p class="small fw-semibold text-primary text-uppercase mb-2">
+                Your personalized roadmap
+              </p>
+              <h2 id="nextStepsHeading" class="h3 fw-bold mb-2" data-page-section>
+                Your Next Steps
+              </h2>
+              <p class="text-secondary mb-0">
+                A practical path from your studies to your career, based on your
+                profile and progress.
+              </p>
+            </div>
+            <span
+              id="roadmapProgressText"
+              class="badge rounded-pill text-bg-light border text-dark p-2"
+            >
+              Loading progress...
+            </span>
+          </div>
+
+          <div
+            class="progress roadmap-progress mb-4"
+            role="progressbar"
+            aria-label="Pathway milestones completed"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <div
+              id="roadmapProgressBar"
+              class="progress-bar"
+              style="width: 0%"
+            ></div>
+          </div>
+
+          <div
+            id="roadmapMessage"
+            class="d-none"
+            role="status"
+            aria-live="polite"
+          ></div>
+
+          <ol id="roadmapSteps" class="list-unstyled d-grid gap-2 mb-0">
+            <li class="text-secondary">Loading your next steps...</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Field setup prompt -->
+      <section id="fieldSetupPrompt" class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+          <div class="row align-items-center g-3">
+            <div class="col-md">
+              <span class="badge text-bg-success mb-2">
+                STEP 1 · GET STARTED
+              </span>
+
+              <h2 class="h4 fw-bold" data-page-section>Let's personalise your pathway</h2>
+
+              <p class="text-secondary mb-0">
+                First, tell us what you study. Your field helps us recommend
+                relevant careers, skills to develop, and opportunities to
+                explore.
+              </p>
+
+              <div
+                class="d-flex flex-wrap align-items-center gap-2 mt-3 text-secondary small"
+              >
+                <span class="badge rounded-pill text-bg-light border">
+                  1. Choose your field
+                </span>
+
+                <span aria-hidden="true">→</span>
+
+                <span class="badge rounded-pill text-bg-light border">
+                  2. Explore careers
+                </span>
+              </div>
+            </div>
+
+            <div class="col-md-auto">
+              <a href="fields.html" class="btn btn-success">
+                Choose My Field
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Profile -->
+      <section class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+          <div
+            class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3"
+          >
+            <h2 class="h4 card-title mb-0" data-page-section>My Profile</h2>
+
+            <a
+              href="fields.html"
+              id="changeFieldLink"
+              class="btn btn-outline-success btn-sm"
+            >
+              Change Field
+            </a>
+          </div>
+
+          <div id="profileDetails" aria-live="polite">
+            <p class="text-secondary mb-0">Loading your profile...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Career goal -->
+      <section class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+          <h2 class="h4 card-title mb-3" data-page-section>My Career Goal</h2>
+
+          <div id="careerDetails" aria-live="polite">
+            <p class="text-secondary">Loading career...</p>
+          </div>
+
+          <a href="careers.html" class="btn btn-outline-success">
+            Explore or Change Career
+          </a>
+        </div>
+      </section>
+
+      <!-- Pathway features -->
+      <section class="mt-5">
+        <div class="mb-4">
+          <h2 class="h3 fw-bold" data-page-section>Your Pathway</h2>
+
+          <p class="text-secondary">
+            Explore your field, build your skills, gain experience, and connect
+            with graduates.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Fields: Discover -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm border-0">
+              <div class="card-body p-4 d-flex flex-column">
+                <div class="mb-3 text-success">
+                  <span class="fs-2" aria-hidden="true">🎓</span>
+                </div>
+
+                <h3 class="h5 card-title">My Field of Study</h3>
+
+                <p class="card-text text-secondary flex-grow-1">
+                  Set or update your academic field to personalise your career
+                  journey.
+                </p>
+
+                <a
+                  href="fields.html"
+                  class="btn btn-outline-success align-self-start"
+                >
+                  Manage Field
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Careers: Discover -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm border-0">
+              <div class="card-body p-4 d-flex flex-column">
+                <div class="mb-3 text-success">
+                  <span class="fs-2" aria-hidden="true">🧭</span>
+                </div>
+
+                <h3 class="h5 card-title">Explore Careers</h3>
+
+                <p class="card-text text-secondary flex-grow-1">
+                  Discover careers related to your field and choose a
+                  professional goal.
+                </p>
+
+                <a href="careers.html" class="btn btn-success align-self-start">
+                  Explore Careers
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skills: Assess and Build -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm border-0">
+              <div class="card-body p-4 d-flex flex-column">
+                <div class="mb-3 text-success">
+                  <span class="fs-2" aria-hidden="true">📊</span>
+                </div>
+
+                <h3 class="h5 card-title">Assess Your Skills</h3>
+
+                <p class="card-text text-secondary flex-grow-1">
+                  Assess your current abilities, identify skill gaps, and
+                  understand what you need to improve.
+                </p>
+
+                <a href="skills.html" class="btn btn-success align-self-start">
+                  Assess Skills
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Build: develop skills -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm border-0">
+              <div class="card-body p-4 d-flex flex-column">
+                <div class="mb-3 text-success">
+                  <span class="fs-2" aria-hidden="true">🛠️</span>
+                </div>
+
+                <h3 class="h5 card-title">Build Your Skills</h3>
+
+                <p class="card-text text-secondary flex-grow-1">
+                  Turn skill gaps into progress with learning resources and
+                  practical projects.
+                </p>
+
+                <a href="build.html" class="btn btn-success align-self-start">
+                  Start Building
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Opportunities: Experience -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm border-0">
+              <div class="card-body p-4 d-flex flex-column">
+                <div class="mb-3 text-success">
+                  <span class="fs-2" aria-hidden="true">🚀</span>
+                </div>
+
+                <h3 class="h5 card-title">Find Opportunities</h3>
+
+                <p class="card-text text-secondary flex-grow-1">
+                  Explore internships, research, volunteering, and courses that
+                  can help you gain experience.
+                </p>
+
+                <a
+                  href="opportunities.html"
+                  class="btn btn-success align-self-start"
+                >
+                  Discover Opportunities
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alumni: Connect -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm border-0">
+              <div class="card-body p-4 d-flex flex-column">
+                <div class="mb-3 text-success">
+                  <span class="fs-2" aria-hidden="true">🤝</span>
+                </div>
+
+                <h3 class="h5 card-title">Connect with Alumni</h3>
+
+                <p class="card-text text-secondary flex-grow-1">
+                  Learn from graduates, explore their career journeys, and
+                  request mentorship.
+                </p>
+
+                <a href="alumni.html" class="btn btn-success align-self-start">
+                  Find a Mentor
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/dashboard.js"></script>
+  </body>
+</html>

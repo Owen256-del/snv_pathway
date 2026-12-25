@@ -1,0 +1,114 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>06 TECHNICAL ARCHITECTURE SIMPLIFIED</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:16px;line-height:1.55;color:#222}h1{color:#0b5b3c}h2{color:#1e6a96}table{border-collapse:collapse;width:100%}th,td{border:1px solid #aaa;padding:8px;text-align:left}tr:nth-child(even){background:#f4f7f6}pre{white-space:pre-wrap;background:#f2f2f2;padding:12px;border-radius:6px}</style></head><body><h1>Simplified Technical Architecture</h1>
+<h2>System overview</h2>
+<p>SNV Pathway has three main parts:</p>
+<ol>
+<li><strong>Frontend:</strong> Browser pages for students, alumni, and administrators.</li>
+<li><strong>Backend:</strong> Express.js server handling requests and business logic.</li>
+<li><strong>Database:</strong> PostgreSQL storing persistent information.</li>
+</ol>
+<h2>Simple analogy</h2>
+<ul>
+<li>Frontend = reception desk: it receives the user's choices and displays results.</li>
+<li>Backend = office: it checks requests and performs work.</li>
+<li>Database = filing system: it stores users, careers, skills, and progress.</li>
+<li>API = telephone request process: the frontend asks the backend for information or saves changes.</li>
+<li>JWT = temporary access card: it shows that a logged-in user may enter protected areas.</li>
+</ul>
+<h2>Mermaid diagram</h2>
+<pre><code class="language-mermaid">flowchart LR
+    U[Student, Alumni, or Admin] --&gt; F[Browser Frontend]
+    F --&gt;|HTTPS API request| B[Express.js Backend]
+    B --&gt;|SQL queries| D[(PostgreSQL Database)]
+    D --&gt;|Stored records| B
+    B --&gt;|JSON response| F
+    F --&gt;|Browser display| U
+</code></pre>
+<h2>Frontend</h2>
+<p>The frontend is plain HTML, CSS, and JavaScript. Bootstrap and Bootstrap Icons provide layout and visual components.</p>
+<p>Student pages include:</p>
+<ul>
+<li><code>index.html</code></li>
+<li><code>register.html</code></li>
+<li><code>logIn.html</code></li>
+<li><code>dashboard.html</code></li>
+<li><code>fields.html</code></li>
+<li><code>careers.html</code></li>
+<li><code>skills.html</code></li>
+<li><code>build.html</code></li>
+<li><code>experience.html</code></li>
+<li><code>opportunities.html</code></li>
+<li><code>alumni.html</code></li>
+<li><code>alumni-profile.html</code></li>
+<li><code>alumni-mentorship.html</code></li>
+</ul>
+<p>The shared API module uses <code>http://localhost:5000/api</code> and sends a saved JWT as a bearer token. Role-related frontend guard logic redirects alumni away from student-only pages.</p>
+<h2>Backend</h2>
+<p>The Express server is started from <code>backend/server.js</code> on port 5000. It defines routes for authentication, users, fields, careers, skills, build resources, experiences, opportunities, alumni, mentorship, pathway data, and administration.</p>
+<p>The server uses:</p>
+<ul>
+<li><code>cors</code></li>
+<li><code>express.json</code></li>
+<li><code>bcrypt</code></li>
+<li><code>jsonwebtoken</code></li>
+<li><code>pg</code></li>
+<li><code>dotenv</code></li>
+</ul>
+<h2>Database</h2>
+<p>PostgreSQL stores core entities:</p>
+<ul>
+<li>fields</li>
+<li>users</li>
+<li>careers</li>
+<li>skills</li>
+<li>career skill requirements</li>
+<li>student skills</li>
+<li>opportunities</li>
+<li>alumni</li>
+<li>alumni careers</li>
+<li>mentorship requests</li>
+<li>learning resources</li>
+<li>practical projects</li>
+<li>student learning progress</li>
+<li>student experiences</li>
+</ul>
+<p>The skill controller also references <code>skill_topics</code> and <code>student_skill_topics</code>, but these tables are not created in the main visible <code>schema.sql</code>.</p>
+<h2>Authentication</h2>
+<p>Registration stores a bcrypt hash, not a plain password. Login compares the submitted password with the hash and issues a signed JWT valid for one day.</p>
+<p>Protected routes verify the bearer token and attach the user's ID and role to the request. Admin routes query the database again to confirm the admin or superadmin role.</p>
+<h2>How information moves</h2>
+<p>Example: selecting a career:</p>
+<ol>
+<li>The careers page asks the backend for careers.</li>
+<li>The student clicks a career.</li>
+<li>The frontend sends the career ID to <code>/api/users/career</code>.</li>
+<li>The backend starts a database transaction.</li>
+<li>It verifies the career and updates the student's career, field, and career goal.</li>
+<li>The database confirms the update.</li>
+<li>The frontend shows success and redirects to the dashboard.</li>
+</ol>
+<p>Example: skill gap:</p>
+<ol>
+<li>The frontend sends the career ID.</li>
+<li>The backend joins career skill requirements with saved student skills.</li>
+<li>Skills without a student level are marked missing.</li>
+<li>The backend returns totals and skill details.</li>
+</ol>
+<h2>Security mechanisms implemented</h2>
+<ul>
+<li>Password hashing with bcrypt.</li>
+<li>JWT verification for protected routes.</li>
+<li>Frontend route guards based on token role.</li>
+<li>Admin role verification against the users table.</li>
+<li>Superadmin checks for restricted operations.</li>
+<li>Input validation in several controllers.</li>
+<li>Parameterized SQL queries for many database operations.</li>
+<li>HTTP-level LinkedIn URL validation in the alumni profile update.</li>
+</ul>
+<h2>Security limitations</h2>
+<ul>
+<li>JWT fallback secret exists when <code>JWT_SECRET</code> is absent.</li>
+<li>Tokens are stored in browser local storage.</li>
+<li>CORS is broadly enabled by the server configuration.</li>
+<li>No formal test suite or deployment hardening configuration is visible.</li>
+<li>Database migration/setup needs review before public deployment.</li>
+</ul></body></html>

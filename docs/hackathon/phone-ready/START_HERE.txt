@@ -1,0 +1,10 @@
+SNV Pathway Phone-Ready Documents
+
+Recommended order:
+1. 08_PRESENTER_CHEAT_SHEET.pdf
+2. 02_NON_TECHNICAL_PRESENTATION_GUIDE.pdf
+3. 03_HACKATHON_PITCH_SCRIPT.pdf
+4. 04_LIVE_DEMO_GUIDE.pdf
+5. 05_HACKATHON_QA.pdf
+
+Every PDF and DOCX file can be opened on a modern phone.

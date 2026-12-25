@@ -1,0 +1,78 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>01 PROJECT MASTER GUIDE</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:16px;line-height:1.55;color:#222}h1{color:#0b5b3c}h2{color:#1e6a96}table{border-collapse:collapse;width:100%}th,td{border:1px solid #aaa;padding:8px;text-align:left}tr:nth-child(even){background:#f4f7f6}pre{white-space:pre-wrap;background:#f2f2f2;padding:12px;border-radius:6px}</style></head><body><h1>Project Master Guide</h1>
+<h2>What SNV Pathway is</h2>
+<p>SNV Pathway is a web platform that helps university students connect their field of study with careers, skills, learning activities, practical experience, opportunities, and professional contacts. It provides a personalized roadmap rather than a single general career page.</p>
+<p>The project is designed around students in science-related fields. The seeded example fields are Biology, Environmental Science, Agronomy, Food Science, and Biochemistry.</p>
+<h2>Vision and mission</h2>
+<ul>
+<li><strong>Vision:</strong> Help students move confidently from academic study toward a career they understand.</li>
+<li><strong>Mission:</strong> Give students one place to explore career options, identify skill gaps, take practical action, record experience, and find relevant support.</li>
+</ul>
+<h2>The problem</h2>
+<p>Many students finish or continue their studies without a clear answer to three linked questions:</p>
+<ol>
+<li>Which careers are possible in or near my field?</li>
+<li>Which skills do those careers require?</li>
+<li>What can I do now to become ready?</li>
+</ol>
+<p>Generic course advice, separate job sites, social media recommendations, and word-of-mouth do not always provide a personal, ordered pathway. Students may know their degree name but not the roles, skills, or evidence employers expect.</p>
+<h2>Target users</h2>
+<ul>
+<li>Students choosing or changing a career direction.</li>
+<li>Alumni who want to make their profile and availability visible.</li>
+<li>Mentors who can accept or decline student requests.</li>
+<li>Administrators and superadministrators who maintain platform content and accounts.</li>
+</ul>
+<h2>Proposed solution</h2>
+<p>SNV Pathway combines a student's field, career goal, skill levels, learning progress, experience, opportunities, and alumni connections.</p>
+<p>The flow is:</p>
+<ol>
+<li>Register and log in.</li>
+<li>Select a field of study.</li>
+<li>Explore and select a career.</li>
+<li>View required career skills and record existing proficiency.</li>
+<li>Open learning resources and practical projects.</li>
+<li>Update learning and project progress.</li>
+<li>Record work, volunteering, internships, research, or other experience.</li>
+<li>View opportunities associated with the selected career.</li>
+<li>Find alumni connected to the career and request mentorship.</li>
+<li>Return to the dashboard to see a measured roadmap.</li>
+</ol>
+<h2>Major implemented features</h2>
+<h3>Personal account</h3>
+<p>Students can register, log in, receive a one-day JSON Web Token, and view their profile. Passwords are hashed with bcrypt. The frontend stores the token in browser local storage.</p>
+<h3>Field and career selection</h3>
+<p>Students can search fields and save a field. They can browse careers, see career descriptions, and select a career. Selecting a career also updates the student's field and career goal in the database.</p>
+<h3>Skill assessment</h3>
+<p>The system compares the selected career's required skills with levels saved in the student's profile. It shows required skills, skills the student has, and missing skills. The frontend also links relevant build activities to each skill.</p>
+<p>The skill-level choices are Not Acquired, Beginner, Intermediate, Advanced, and Expert. Topic-level assessment code exists, but the topic tables are not included in the main SQL schema.</p>
+<h3>Learning resources and projects</h3>
+<p>The Build page loads learning resources and practical projects associated with the student's selected career. Resources include course, tutorial, guideline, and documentation examples. Projects include practical instructions and difficulty levels.</p>
+<p>The frontend supports progress controls and project evidence URLs. Database support exists, but the main schema does not show the unique constraints needed by some upsert queries.</p>
+<h3>Experience history</h3>
+<p>Students can add, update, and delete their internships, research, volunteering, part-time work, employment, or other experience. Each entry can contain a location, description, skills gained, dates, status, and evidence URL.</p>
+<h3>Opportunities</h3>
+<p>The Opportunities page loads opportunities for the student's selected career. Seeded examples cover internships, research, volunteering, and courses. The page provides local search and filters by type and country.</p>
+<h3>Alumni and mentorship</h3>
+<p>Students can view alumni associated with their selected career and send mentorship requests. Alumni can update a profile and accept or decline incoming requests. A student may cancel an active accepted mentorship; other request operations are also present in the API.</p>
+<h3>Student dashboard</h3>
+<p>The dashboard calculates a visible roadmap from field choice, career choice, skill coverage, learning activity, experience, and optional opportunity/alumni steps.</p>
+<h3>Administration</h3>
+<p>Administrators can manage users, careers, fields, skills, career skill requirements, opportunities, practical projects, learning resources, mentorship records, and alumni archive/restore operations. Superadministrators have additional archive and role-demotion controls.</p>
+<h2>Student journey example</h2>
+<p>A Biology student joins SNV Pathway, selects Biology, and explores a Data Analyst role. The platform shows five required skills, including Excel, SQL, Python, Statistics, and Data Analysis. The student records beginner Excel and missing SQL. The system presents a skill gap and links Excel/SQL learning activities. The student marks a SQL project as in progress, records evidence, explores an internship, and requests mentorship from an alumni Data Analyst.</p>
+<h2>Unique selling proposition</h2>
+<p>SNV Pathway's verified differentiator is not a claim of artificial intelligence. It is the connection of one student's profile to a complete career pathway: field, career, skill requirements, learning resources, projects, experience, opportunities, alumni, and mentorship.</p>
+<h2>Current development status</h2>
+<p>Core student and administration workflows are implemented. Authentication, career selection, skill gap calculation, resources, projects, opportunities, experience, alumni, mentorship, and dashboard logic are present in source code.</p>
+<p>Some functions should be described as implemented but not fully verified: seeded topic assessment, learning progress upserts, and live external data validity. The project does not include automated test suites or a Docker setup in the visible workspace.</p>
+<h2>Future opportunities</h2>
+<ul>
+<li>Add real employer and university partnerships.</li>
+<li>Validate opportunities and provide an opportunity-review process.</li>
+<li>Complete and seed topic-level assessments.</li>
+<li>Add notifications and mentor scheduling.</li>
+<li>Add progress recommendations beyond fixed skill mappings.</li>
+<li>Add analytics and student outcome measurement.</li>
+<li>Support more fields, careers, universities, and countries.</li>
+<li>Improve account security, including password recovery and stronger deployment settings.</li>
+</ul></body></html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skill management | SNV Pathway</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body class="bg-light" data-admin-page="skills">
+    <div id="adminNavigation"></div>
+    <main class="admin-main container-fluid py-4 py-lg-5">
+      <header class="admin-page-header mb-4">
+        <div><p class="small fw-semibold text-primary text-uppercase mb-2">Administration / Skills</p><h1 class="fw-bold mb-2">Skills and career requirements</h1><p class="text-secondary mb-0">Maintain the skill catalog and choose which skills each career requires.</p></div>
+      </header>
+      <div id="adminMessage" class="d-none mb-4" role="status" aria-live="polite"></div>
+      <section id="adminAccessDenied" class="d-none" aria-live="polite"></section>
+      <div id="adminPageContent">
+        <section class="card border-0 shadow-sm mb-4" aria-labelledby="skillCatalogHeading">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-3">
+              <div><h2 id="skillCatalogHeading" class="h5 fw-bold mb-1">Skill catalog</h2><p class="small text-secondary mb-0">Skills can be shared across multiple career pathways.</p></div>
+              <button type="button" class="btn btn-primary btn-sm" id="addSkillButton"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Add skill</button>
+            </div>
+            <div id="skillsStatus" class="small text-secondary mb-2" role="status"></div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead><tr><th scope="col">Skill</th><th scope="col">Category</th><th scope="col">Career links</th><th scope="col" class="text-end">Actions</th></tr></thead>
+                <tbody id="skillsTable"><tr><td colspan="4" class="text-secondary">Loading skills...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section class="card border-0 shadow-sm" aria-labelledby="requirementsHeading">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-3">
+              <div><h2 id="requirementsHeading" class="h5 fw-bold mb-1">Required skills by career</h2><p class="small text-secondary mb-0">Select a career, include skills, and set each requirement's priority.</p></div>
+              <div class="d-flex align-items-center gap-2"><label for="requirementsCareer" class="form-label mb-0">Career</label><select id="requirementsCareer" class="form-select" aria-label="Choose career for skill requirements"></select></div>
+            </div>
+            <div id="requirementsStatus" class="small text-secondary mb-2" role="status"></div>
+            <div class="table-responsive">
+              <table class="table align-middle mb-3">
+                <thead><tr><th scope="col">Include</th><th scope="col">Skill</th><th scope="col">Category</th><th scope="col">Importance</th></tr></thead>
+                <tbody id="requirementsTable"><tr><td colspan="4" class="text-secondary">Choose a career to load requirements.</td></tr></tbody>
+              </table>
+            </div>
+            <button type="button" class="btn btn-primary" id="saveRequirementsButton" disabled><i class="bi bi-check2 me-1" aria-hidden="true"></i> Save career requirements</button>
+          </div>
+        </section>
+      </div>
+    </main>
+    <div class="modal fade" id="skillModal" tabindex="-1" aria-labelledby="skillModalTitle" aria-hidden="true">
+      <div class="modal-dialog"><form class="modal-content" id="skillForm">
+        <div class="modal-header"><h2 class="modal-title fs-5" id="skillModalTitle">Add skill</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body">
+          <input type="hidden" id="skillId" />
+          <div class="mb-3"><label for="skillName" class="form-label">Skill name</label><input id="skillName" class="form-control" maxlength="100" required /></div>
+          <div><label for="skillCategory" class="form-label">Category</label><input id="skillCategory" class="form-control" maxlength="100" placeholder="e.g. Digital, Scientific, Soft Skill" /></div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Save skill</button></div>
+      </form></div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="admin.js"></script>
+  </body>
+</html>

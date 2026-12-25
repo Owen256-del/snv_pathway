@@ -1,0 +1,199 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>07 FEATURES AND DEVELOPMENT STATUS</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:16px;line-height:1.55;color:#222}h1{color:#0b5b3c}h2{color:#1e6a96}table{border-collapse:collapse;width:100%}th,td{border:1px solid #aaa;padding:8px;text-align:left}tr:nth-child(even){background:#f4f7f6}pre{white-space:pre-wrap;background:#f2f2f2;padding:12px;border-radius:6px}</style></head><body><h1>Project Features and Development Status</h1>
+<h2>Fully implemented and verified</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>How it works</th>
+<th>Evidence</th>
+<th>Limitations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Student registration and login</td>
+<td>Saves a hashed password and issues a one-day JWT</td>
+<td><code>authController.js</code>, <code>authRoutes.js</code>, <code>auth.js</code></td>
+<td>No password recovery or email verification</td>
+</tr>
+<tr>
+<td>Field selection</td>
+<td>Lists fields and saves <code>field_id</code> on the user</td>
+<td><code>fields.js</code>, <code>fieldscontroller.js</code>, <code>userController.js</code></td>
+<td>Content depends on database seed</td>
+</tr>
+<tr>
+<td>Career selection</td>
+<td>Lists careers, validates selection, updates field and career goal</td>
+<td><code>careers.js</code>, <code>careerController.js</code>, <code>userController.js</code></td>
+<td>Career mappings are manually maintained</td>
+</tr>
+<tr>
+<td>Career skill gap</td>
+<td>Compares career requirements with student skill levels</td>
+<td><code>skillController.js</code>, <code>skills.js</code></td>
+<td>Basic presence/absence logic; no historical target-level model</td>
+</tr>
+<tr>
+<td>Student skill levels</td>
+<td>Saves Not Acquired, Beginner, Intermediate, Advanced, or Expert</td>
+<td><code>/api/skills/current-skills</code></td>
+<td>Not every career skill may be defined</td>
+</tr>
+<tr>
+<td>Career opportunities</td>
+<td>Filters opportunities by the student's career</td>
+<td><code>opportunities.js</code>, <code>opportunities.js</code> controller</td>
+<td>Seed URLs are examples; no verification lifecycle</td>
+</tr>
+<tr>
+<td>Alumni discovery</td>
+<td>Lists active alumni linked to the selected career</td>
+<td><code>alumni.js</code>, <code>alumni.js</code> controller</td>
+<td>Alumni do not include an external verification workflow</td>
+</tr>
+<tr>
+<td>Mentorship requests</td>
+<td>Students send requests; alumni respond</td>
+<td><code>mentershipRoute.js</code>, <code>mentorshipController.js</code></td>
+<td>Request workflows need live end-to-end testing</td>
+</tr>
+<tr>
+<td>Experience records</td>
+<td>Create, view, update, and delete student experience</td>
+<td><code>experience.js</code>, <code>experienceController.js</code></td>
+<td>No document upload; evidence is a URL</td>
+</tr>
+<tr>
+<td>Student dashboard</td>
+<td>Calculates displayed roadmap milestones</td>
+<td><code>dashboard.js</code>, <code>dashboard.html</code></td>
+<td>Progress is a prototype roadmap, not predictive planning</td>
+</tr>
+<tr>
+<td>Administration</td>
+<td>Protected admin CRUD and dashboard APIs</td>
+<td><code>adminRoutes.js</code>, <code>adminController.js</code>, <code>adminContentController.js</code></td>
+<td>Large UI/controller surface needs formal test coverage</td>
+</tr>
+<tr>
+<td>Role control</td>
+<td>Admin and superadmin middleware restrict operations</td>
+<td><code>adminMiddleware.js</code>, <code>superadminMiddleware.js</code></td>
+<td>Account setup requires database preparation</td>
+</tr>
+</tbody>
+</table>
+<h2>Implemented but not fully tested</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Purpose</th>
+<th>Evidence</th>
+<th>Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Learning resources</td>
+<td>Provides career/skill learning links</td>
+<td><code>buildcontroller.js</code>, <code>seed.sql</code>, <code>build.js</code></td>
+<td>End-to-end progress behavior depends on database constraints</td>
+</tr>
+<tr>
+<td>Practical projects</td>
+<td>Provides hands-on instructions and status tracking</td>
+<td><code>buildcontroller.js</code>, <code>seed.sql</code>, <code>build.js</code></td>
+<td>Project evidence is a URL; schema constraint validation needs confirmation</td>
+</tr>
+<tr>
+<td>Learning progress</td>
+<td>Stores status and evidence</td>
+<td><code>student_learning_progress</code> table</td>
+<td>No unique constraint is visible in <code>schema.sql</code>; upsert queries use conflict targets</td>
+</tr>
+<tr>
+<td>Skill topic assessment</td>
+<td>Displays topics, statuses, evidence notes, and suggested proficiency</td>
+<td><code>skillController.js</code>, <code>skills.js</code></td>
+<td><code>skill_topics</code> and <code>student_skill_topics</code> are absent from main schema</td>
+</tr>
+<tr>
+<td>Alumni profile management</td>
+<td>Allows an alumni account to maintain its profile</td>
+<td><code>alumni-profile.js</code>, <code>alumni.js</code> controller</td>
+<td>Live profile requires a linked seeded or admin-created record</td>
+</tr>
+<tr>
+<td>Alumni archive/restore</td>
+<td>Allows superadmins to archive and restore profiles</td>
+<td><code>adminRoutes.js</code>, <code>adminController.js</code></td>
+<td>Extra account setup needed</td>
+</tr>
+</tbody>
+</table>
+<h2>Partially implemented</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Implemented part</th>
+<th>Missing or uncertain part</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opportunity filtering</td>
+<td>Search and type/country filters exist on the frontend</td>
+<td>Public filter route may require at least one filter; no expired-opportunity validation</td>
+</tr>
+<tr>
+<td>Mentorship lifecycle</td>
+<td>Send, list, respond, edit, delete, and cancel routes exist</td>
+<td>Full route consistency and UI coverage should be tested</td>
+</tr>
+<tr>
+<td>Roadmap</td>
+<td>Five or more milestone types are checked</td>
+<td>Some steps are optional or unavailable and some endpoint errors are visual warnings</td>
+</tr>
+<tr>
+<td>Administration</td>
+<td>CRUD operations for major content</td>
+<td>Automated tests and migration consistency are missing</td>
+</tr>
+<tr>
+<td>Mobile responsiveness</td>
+<td>Bootstrap layouts are used</td>
+<td>Formal mobile testing and edge-device validation are absent</td>
+</tr>
+</tbody>
+</table>
+<h2>Planned or not yet implemented</h2>
+<p>These features are not operational and must not be presented as live:</p>
+<ul>
+<li>Artificial intelligence career matching.</li>
+<li>Verified employer or university partnerships.</li>
+<li>Real-time opportunity feeds.</li>
+<li>Opportunity legitimacy or expiration verification.</li>
+<li>AI-generated learning plans.</li>
+<li>Push notifications or email reminders.</li>
+<li>Password recovery and email verification.</li>
+<li>Automated mentor scheduling or video meetings.</li>
+<li>Multi-university or tenant support.</li>
+<li>Formal analytics and outcome measurement.</li>
+<li>Mobile applications.</li>
+<li>Certificate or credential verification.</li>
+<li>User-uploaded files and document storage.</li>
+<li>Automated tests and CI deployment.</li>
+</ul>
+<h2>Important implementation gaps</h2>
+<ol>
+<li><code>skill_topics</code> and <code>student_skill_topics</code> are referenced but absent from <code>schema.sql</code>.</li>
+<li><code>student_learning_progress</code> is missing visible unique constraints required for the controller upserts.</li>
+<li>The project has no visible test suite.</li>
+<li>Seed opportunity URLs are examples, not confirmed placements.</li>
+<li>There is a JWT fallback secret; deployment must set a strong <code>JWT_SECRET</code>.</li>
+<li>The database setup instructions are not complete enough to confirm all migrations in a fresh environment.</li>
+</ol></body></html>

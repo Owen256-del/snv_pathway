@@ -1,0 +1,268 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>05 HACKATHON QA</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:16px;line-height:1.55;color:#222}h1{color:#0b5b3c}h2{color:#1e6a96}table{border-collapse:collapse;width:100%}th,td{border:1px solid #aaa;padding:8px;text-align:left}tr:nth-child(even){background:#f4f7f6}pre{white-space:pre-wrap;background:#f2f2f2;padding:12px;border-radius:6px}</style></head><body><h1>Hackathon Judges' Questions and Answers</h1>
+<p>Each answer provides a short response and a clarification.</p>
+<ol>
+<li><strong>What problem are you solving?</strong></li>
+<li>Short: We help students connect their field of study to careers, skills, learning, experience, opportunities, and mentorship.</li>
+<li>
+<p>Detail: The sources of career information are fragmented. SNV Pathway organizes a sequence of actions around one student profile.</p>
+</li>
+<li>
+<p><strong>Who are your target users?</strong></p>
+</li>
+<li>Short: University science students, alumni, mentors, and platform administrators.</li>
+<li>
+<p>Detail: The implemented role names are student, alumni, admin, and superadmin.</p>
+</li>
+<li>
+<p><strong>Why is this problem important?</strong></p>
+</li>
+<li>Short: Students need direction and practical evidence after academic study.</li>
+<li>
+<p>Detail: Without a clear role and skill target, students may choose irrelevant courses or struggle to explain readiness.</p>
+</li>
+<li>
+<p><strong>How do students currently solve this problem?</strong></p>
+</li>
+<li>Short: Through course advisers, friends, general job sites, social media, and personal experience.</li>
+<li>
+<p>Detail: These sources are separate and do not maintain one personal roadmap.</p>
+</li>
+<li>
+<p><strong>How does SNV Pathway work?</strong></p>
+</li>
+<li>Short: Students select a field and career, assess skills, complete learning actions, record experience, view opportunities, and connect with alumni.</li>
+<li>
+<p>Detail: The backend stores these choices and exposes protected or public API routes.</p>
+</li>
+<li>
+<p><strong>What makes the platform different?</strong></p>
+</li>
+<li>Short: It links the full career journey rather than presenting isolated career or job lists.</li>
+<li>
+<p>Detail: A career is mapped to skills, resources, projects, opportunities, and alumni.</p>
+</li>
+<li>
+<p><strong>Why would students use it?</strong></p>
+</li>
+<li>Short: It gives a clear list of next steps.</li>
+<li>
+<p>Detail: The dashboard summarizes their progress and links to relevant actions.</p>
+</li>
+<li>
+<p><strong>How does it recommend careers?</strong></p>
+</li>
+<li>Short: Careers are matched to the selected field of study.</li>
+<li>
+<p>Detail: A career belongs to a field in the database. The frontend lists careers and lets the student select one. It does not infer a career from personality or performance.</p>
+</li>
+<li>
+<p><strong>How does it identify skill gaps?</strong></p>
+</li>
+<li>Short: It compares the career's required skills with levels saved by the student.</li>
+<li>
+<p>Detail: Required skills with no student level are missing. Saved levels are displayed as Beginner through Expert.</p>
+</li>
+<li>
+<p><strong>Does it use artificial intelligence?</strong></p>
+<ul>
+<li>Short: No AI model or AI recommendation engine is implemented.</li>
+<li>Detail: Recommendations are explicit SQL relationships and mappings.</li>
+</ul>
+</li>
+<li>
+<p><strong>What technologies did you use?</strong></p>
+<ul>
+<li>Short: HTML, CSS, JavaScript, Bootstrap, Express.js, PostgreSQL, and JSON Web Tokens.</li>
+<li>Detail: bcrypt hashes passwords; cors enables browser/API communication.</li>
+</ul>
+</li>
+<li>
+<p><strong>Where is information stored?</strong></p>
+<ul>
+<li>Short: In PostgreSQL.</li>
+<li>Detail: Tables cover users, fields, careers, skills, opportunities, alumni, mentorship, resources, projects, progress, and experience.</li>
+</ul>
+</li>
+<li>
+<p><strong>How are accounts protected?</strong></p>
+<ul>
+<li>Short: Passwords are hashed and protected routes require a JWT.</li>
+<li>Detail: Admin routes perform a database role check. Superadmin-only operations have an extra middleware check.</li>
+</ul>
+</li>
+<li>
+<p><strong>Can it work on mobile devices?</strong></p>
+<ul>
+<li>Short: The interface uses responsive Bootstrap layouts.</li>
+<li>Detail: It has not been through a formal mobile device test suite.</li>
+</ul>
+</li>
+<li>
+<p><strong>How could the project become sustainable?</strong></p>
+<ul>
+<li>Short: Universities could manage content through subscriptions or institutional partnerships.</li>
+<li>Detail: Alumni, employers, course providers, or sponsored opportunities could also support operations, but no revenue model is implemented.</li>
+</ul>
+</li>
+<li>
+<p><strong>Who could pay for the service?</strong></p>
+<ul>
+<li>Short: Universities or education programs are the clearest potential customers.</li>
+<li>Detail: Student access could be institutional or freely available depending on the strategy.</li>
+</ul>
+</li>
+<li>
+<p><strong>How could universities benefit?</strong></p>
+<ul>
+<li>Short: They could give students a shared career journey and understand interests.</li>
+<li>Detail: Universities could customize fields and careers and monitor aggregate progress.</li>
+</ul>
+</li>
+<li>
+<p><strong>How could employers benefit?</strong></p>
+<ul>
+<li>Short: They could publish relevant opportunities and identify prepared candidates.</li>
+<li>Detail: Employer verification and candidate sharing are not implemented.</li>
+</ul>
+</li>
+<li>
+<p><strong>How could the project expand?</strong></p>
+<ul>
+<li>Short: Add fields, countries, career mappings, real opportunities, mentor tools, and outcome analytics.</li>
+<li>Detail: The content structure is broad enough to support more fields, although every expansion needs database and interface work.</li>
+</ul>
+</li>
+<li>
+<p><strong>How will you measure success?</strong></p>
+<ul>
+<li>Short: Field and career completion, skill progress, project completion, experience additions, opportunity views, and mentorship outcomes.</li>
+<li>Detail: No formal outcome analytics or dashboard reporting has been added for real users.</li>
+</ul>
+</li>
+<li>
+<p><strong>Can it serve multiple universities?</strong></p>
+<ul>
+<li>Short: In the current form, content is shared in one database.</li>
+<li>Detail: Multi-university tenant separation, university accounts, and separate branding are future work.</li>
+</ul>
+</li>
+<li>
+<p><strong>Can it support students in different countries?</strong></p>
+<ul>
+<li>Short: Country and location fields exist for opportunities and alumni.</li>
+<li>Detail: Localization, currency, labor data, and regional career mappings are not implemented.</li>
+</ul>
+</li>
+<li>
+<p><strong>What are the current limitations?</strong></p>
+<ul>
+<li>Short: Topic setup gaps, no automated tests, seed-only content, and limited external validation.</li>
+<li>Detail: The main SQL schema lacks topic-assessment tables despite controller references, and some progress constraints are not visible.</li>
+</ul>
+</li>
+<li>
+<p><strong>What happens if a recommendation is inaccurate?</strong></p>
+<ul>
+<li>Short: A student should treat it as guidance, not a guarantee.</li>
+<li>Detail: Currently, career and skill mappings are manually stored database relationships. Administrators should review and update them.</li>
+</ul>
+</li>
+<li>
+<p><strong>How do you ensure opportunities are legitimate?</strong></p>
+<ul>
+<li>Short: The current implementation stores opportunity URLs but does not verify them.</li>
+<li>Detail: Seed URLs are examples. Legitimate-platform operation needs validation, expiration review, reporting, and responsible moderation.</li>
+</ul>
+</li>
+<li>
+<p><strong>How do you ensure alumni profiles are real?</strong></p>
+<ul>
+<li>Short: Administrators promote users and maintain alumni records.</li>
+<li>Detail: The project has no external identity verification yet.</li>
+</ul>
+</li>
+<li>
+<p><strong>Why should judges select this project?</strong></p>
+<ul>
+<li>Short: It already demonstrates a complete connected student journey and clear practical value.</li>
+<li>Detail: It goes beyond a design proposal and includes accounts, profile settings, skill logic, learning progress, experience, alumni, and administration.</li>
+</ul>
+</li>
+<li>
+<p><strong>What happens next after the hackathon?</strong></p>
+<ul>
+<li>Short: Validate setup and data, pilot with students, improve reliability, and expand career coverage.</li>
+<li>Detail: Priorities include tests, topic tables, database constraints, real opportunity sources, and stronger security.</li>
+</ul>
+</li>
+<li>
+<p><strong>How is the system divided?</strong></p>
+<ul>
+<li>Short: Browser frontend, Express backend, and PostgreSQL database.</li>
+<li>Detail: The frontend calls the API using bearer tokens where authentication is required.</li>
+</ul>
+</li>
+<li>
+<p><strong>Is the data private?</strong></p>
+<ul>
+<li>Short: Personal records require login.</li>
+<li>Detail: Public career and opportunity routes do not all require authentication. Passwords are not returned. Deployment-level database security is an operational requirement.</li>
+</ul>
+</li>
+<li>
+<p><strong>Can administrators change content?</strong></p>
+<ul>
+<li>Short: Yes, for fields, careers, skills, opportunities, resources, projects, users, and mentorship records.</li>
+<li>Detail: Admin access is role protected and superadmin-only operations have additional restrictions.</li>
+</ul>
+</li>
+<li>
+<p><strong>What happens if a user has no career selected?</strong></p>
+<ul>
+<li>Short: The platform prompts the student to choose one.</li>
+<li>Detail: Career-dependent pages show no-career or unavailable states.</li>
+</ul>
+</li>
+<li>
+<p><strong>Is progress calculated automatically?</strong></p>
+<ul>
+<li>Short: Parts are calculated from stored status and skill data.</li>
+<li>Detail: There is no AI prediction; the dashboard checks database fields and counts.</li>
+</ul>
+</li>
+<li>
+<p><strong>Can alumni participate?</strong></p>
+<ul>
+<li>Short: Alumni can edit their profile and respond to mentorship requests.</li>
+<li>Detail: An alumni record must be linked to a user account.</li>
+</ul>
+</li>
+<li>
+<p><strong>Can students cancel mentorship requests?</strong></p>
+<ul>
+<li>Short: The API contains cancel behavior for accepted requests; the main frontend has edit and delete operations.</li>
+<li>Detail: Confirm the exact live route behavior before demonstrating it.</li>
+</ul>
+</li>
+<li>
+<p><strong>What is the strongest limitation?</strong></p>
+<ul>
+<li>Short: The project needs a validated database setup and real-world pilots.</li>
+<li>Detail: It also needs tests and quality checks before public deployment.</li>
+</ul>
+</li>
+<li>
+<p><strong>What has already been achieved?</strong></p>
+<ul>
+<li>Short: The core pages and APIs are implemented and the database has seed examples.</li>
+<li>Detail: Achievement should be described as prototype implementation, not proven impact.</li>
+</ul>
+</li>
+<li>
+<p><strong>What would you not claim?</strong></p>
+<ul>
+<li>Short: We would not claim AI, guaranteed employment, verified partnerships, or measured outcomes.</li>
+<li>Detail: These require implementation or evidence that the project does not currently provide.</li>
+</ul>
+</li>
+</ol></body></html>

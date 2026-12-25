@@ -1,0 +1,131 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>04 LIVE DEMO GUIDE</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:16px;line-height:1.55;color:#222}h1{color:#0b5b3c}h2{color:#1e6a96}table{border-collapse:collapse;width:100%}th,td{border:1px solid #aaa;padding:8px;text-align:left}tr:nth-child(even){background:#f4f7f6}pre{white-space:pre-wrap;background:#f2f2f2;padding:12px;border-radius:6px}</style></head><body><h1>Live Product Demonstration Guide</h1>
+<h2>Before the demonstration</h2>
+<ol>
+<li>Start PostgreSQL and confirm its environment variables are available.</li>
+<li>Start the backend with <code>npm start</code> inside <code>backend</code>.</li>
+<li>Open the frontend through a local server or VS Code preview. The frontend expects the API at <code>http://localhost:5000/api</code>.</li>
+<li>Use a prepared student account with no confusion about old profile data.</li>
+<li>Record the password only for the local demo; do not display it publicly.</li>
+<li>Preselect the sample data that you intend to demonstrate.</li>
+</ol>
+<h2>Full student journey</h2>
+<h3>1. Login</h3>
+<ul>
+<li><strong>Open:</strong> <code>frontend/logIn.html</code>.</li>
+<li><strong>Click:</strong> Enter demo email and password, then Sign In.</li>
+<li><strong>See:</strong> The student dashboard.</li>
+<li><strong>Say:</strong> "Each student receives an account with a personal field, career goal, skills, and progress."</li>
+<li><strong>Problem solved:</strong> Keeps choices private and connected to one student.</li>
+<li><strong>Backend evidence:</strong> <code>/api/auth/login</code>, <a href="../../backend/controllers/authController.js">authController.js</a>, and JWT middleware.</li>
+<li><strong>Transition:</strong> "We begin by setting the student's field."</li>
+</ul>
+<h3>2. Dashboard</h3>
+<ul>
+<li><strong>Open:</strong> <code>frontend/dashboard.html</code> after login.</li>
+<li><strong>Click:</strong> Read the welcome, profile, career, and roadmap sections.</li>
+<li><strong>See:</strong> A personalized list of next steps.</li>
+<li><strong>Say:</strong> "The dashboard is the roadmap. It calculates current milestones from the student's saved data."</li>
+<li><strong>Problem solved:</strong> Turns several separate actions into an ordered journey.</li>
+<li><strong>Available now:</strong> Field, career, skills, learning, experience, opportunities, and alumni indicators.</li>
+<li><strong>Transition:</strong> "The first milestone is the student's academic field."</li>
+</ul>
+<h3>3. Choose a field</h3>
+<ul>
+<li><strong>Open:</strong> <code>fields.html</code>.</li>
+<li><strong>Click:</strong> Search for Biology, then save that field.</li>
+<li><strong>See:</strong> Five seeded fields in the current database and a success message.</li>
+<li><strong>Say:</strong> "A field narrows the career choices and personalizes the journey."</li>
+<li><strong>Problem solved:</strong> Replaces an unrelated general career list.</li>
+<li><strong>Transition:</strong> "Next, we choose a career related to that field."</li>
+</ul>
+<h3>4. Explore careers</h3>
+<ul>
+<li><strong>Open:</strong> <code>careers.html</code>.</li>
+<li><strong>Click:</strong> A career card, such as Data Analyst.</li>
+<li><strong>See:</strong> Career title, description, and Select Career button.</li>
+<li><strong>Say:</strong> "The student is choosing a direction, not declaring a final job."</li>
+<li><strong>Problem solved:</strong> Gives specific career options.</li>
+<li><strong>Transition:</strong> "The career also reveals its required skills."</li>
+</ul>
+<h3>5. Assess skills</h3>
+<ul>
+<li><strong>Open:</strong> <code>skills.html</code>.</li>
+<li><strong>Click:</strong> Set each skill level. Use Beginner or Intermediate for some and "I don't have this skill yet" for missing skills.</li>
+<li><strong>See:</strong> Required skills, Skills you have, Skills to develop, and per-skill build links.</li>
+<li><strong>Say:</strong> "The platform compares what a career requires with what this student has recorded."</li>
+<li><strong>Problem solved:</strong> Identifies practical gaps.</li>
+<li><strong>Caution:</strong> Topic assessments may not appear if <code>skill_topics</code> and <code>student_skill_topics</code> are not created in the live database.</li>
+<li><strong>Transition:</strong> "Each gap can now lead to a learning action."</li>
+</ul>
+<h3>6. Explore learning resources</h3>
+<ul>
+<li><strong>Open:</strong> <code>build.html</code>.</li>
+<li><strong>Click:</strong> A resource card and open its external link.</li>
+<li><strong>See:</strong> Learning resources matched to the career and saved progress controls.</li>
+<li><strong>Say:</strong> "Resources provide a starting point for a selected skill."</li>
+<li><strong>Problem solved:</strong> Organizes learning information.</li>
+<li><strong>Transition:</strong> "Knowledge becomes more convincing through practice."</li>
+</ul>
+<h3>7. Work on practical projects</h3>
+<ul>
+<li><strong>Open:</strong> <code>build.html</code>, scroll to Practical Projects.</li>
+<li><strong>Click:</strong> Set a project to In Progress or Completed and add an evidence URL if supported.</li>
+<li><strong>See:</strong> Progress totals and project status.</li>
+<li><strong>Say:</strong> "A project lets the student turn learning into evidence."</li>
+<li><strong>Caution:</strong> Confirm that the live database has the unique constraints used by the progress upsert queries.</li>
+<li><strong>Transition:</strong> "A student should also record experiences outside the platform."</li>
+</ul>
+<h3>8. Record experience</h3>
+<ul>
+<li><strong>Open:</strong> <code>experience.html</code>.</li>
+<li><strong>Click:</strong> Add Experience.</li>
+<li><strong>See:</strong> Fields for type, title, organization, dates, description, skills, status, and evidence.</li>
+<li><strong>Say:</strong> "Experience records collect internships, volunteering, research, work, or other relevant activities."</li>
+<li><strong>Problem solved:</strong> Makes prior progress visible.</li>
+<li><strong>Transition:</strong> "The next step is an opportunity aligned with the career."</li>
+</ul>
+<h3>9. Discover opportunities</h3>
+<ul>
+<li><strong>Open:</strong> <code>opportunities.html</code>.</li>
+<li><strong>Click:</strong> Search or filter by type/country.</li>
+<li><strong>See:</strong> Seeded opportunities for the selected career.</li>
+<li><strong>Say:</strong> "The page limits opportunities to the student's career goal."</li>
+<li><strong>Caution:</strong> The seeded URLs use example domains. Do not describe them as verified employer offers.</li>
+<li><strong>Transition:</strong> "Career direction is also helped by people with lived experience."</li>
+</ul>
+<h3>10. Connect with alumni</h3>
+<ul>
+<li><strong>Open:</strong> <code>alumni.html</code>.</li>
+<li><strong>Click:</strong> An alumnus card and send a mentorship request.</li>
+<li><strong>See:</strong> Alumni details and mentorship controls.</li>
+<li><strong>Say:</strong> "The platform connects a student to alumni associated with the same career."</li>
+<li><strong>Caution:</strong> The sample alumni are seeded test profiles, not verified partnerships.</li>
+<li><strong>Transition:</strong> "Finally, return to the roadmap."</li>
+</ul>
+<h3>11. Track progress</h3>
+<ul>
+<li><strong>Open:</strong> <code>dashboard.html</code>.</li>
+<li><strong>See:</strong> Updated roadmap status and counts.</li>
+<li><strong>Say:</strong> "The roadmap summarizes whether the student has completed or still needs each major milestone."</li>
+<li><strong>Problem solved:</strong> The student knows what to do next.</li>
+</ul>
+<h2>Short 2–3 minute demo</h2>
+<ol>
+<li>Show login and dashboard.</li>
+<li>Select Biology and Data Analyst.</li>
+<li>Show required skills and one missing skill.</li>
+<li>Open Build and a practical project.</li>
+<li>Show career opportunities.</li>
+<li>Show alumni/mentorship.</li>
+<li>Return to the dashboard and explain the roadmap.</li>
+</ol>
+<p>Do not attempt topic assessment or complex admin edits in a short demo unless the live database is confirmed.</p>
+<h2>Administration demo fallback</h2>
+<p>Only if time permits, open <code>Admin/index.html</code> and show:</p>
+<ul>
+<li>Dashboard counts.</li>
+<li>Careers or skills management.</li>
+<li>Opportunity management.</li>
+<li>User roles.</li>
+</ul>
+<p>If a superadministrator account is unavailable, do not demonstrate role promotion or alumni archive controls.</p></body></html>

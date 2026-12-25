@@ -1,0 +1,1251 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SNV Pathway Hackathon Package</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:16px;line-height:1.55;color:#222}h1{color:#0b5b3c}h2{color:#1e6a96}table{border-collapse:collapse;width:100%}th,td{border:1px solid #aaa;padding:8px;text-align:left}tr:nth-child(even){background:#f4f7f6}pre{white-space:pre-wrap;background:#f2f2f2;padding:12px;border-radius:6px}hr{margin:40px 0}</style></head><body><h1>Project Master Guide</h1>
+<h2>What SNV Pathway is</h2>
+<p>SNV Pathway is a web platform that helps university students connect their field of study with careers, skills, learning activities, practical experience, opportunities, and professional contacts. It provides a personalized roadmap rather than a single general career page.</p>
+<p>The project is designed around students in science-related fields. The seeded example fields are Biology, Environmental Science, Agronomy, Food Science, and Biochemistry.</p>
+<h2>Vision and mission</h2>
+<ul>
+<li><strong>Vision:</strong> Help students move confidently from academic study toward a career they understand.</li>
+<li><strong>Mission:</strong> Give students one place to explore career options, identify skill gaps, take practical action, record experience, and find relevant support.</li>
+</ul>
+<h2>The problem</h2>
+<p>Many students finish or continue their studies without a clear answer to three linked questions:</p>
+<ol>
+<li>Which careers are possible in or near my field?</li>
+<li>Which skills do those careers require?</li>
+<li>What can I do now to become ready?</li>
+</ol>
+<p>Generic course advice, separate job sites, social media recommendations, and word-of-mouth do not always provide a personal, ordered pathway. Students may know their degree name but not the roles, skills, or evidence employers expect.</p>
+<h2>Target users</h2>
+<ul>
+<li>Students choosing or changing a career direction.</li>
+<li>Alumni who want to make their profile and availability visible.</li>
+<li>Mentors who can accept or decline student requests.</li>
+<li>Administrators and superadministrators who maintain platform content and accounts.</li>
+</ul>
+<h2>Proposed solution</h2>
+<p>SNV Pathway combines a student's field, career goal, skill levels, learning progress, experience, opportunities, and alumni connections.</p>
+<p>The flow is:</p>
+<ol>
+<li>Register and log in.</li>
+<li>Select a field of study.</li>
+<li>Explore and select a career.</li>
+<li>View required career skills and record existing proficiency.</li>
+<li>Open learning resources and practical projects.</li>
+<li>Update learning and project progress.</li>
+<li>Record work, volunteering, internships, research, or other experience.</li>
+<li>View opportunities associated with the selected career.</li>
+<li>Find alumni connected to the career and request mentorship.</li>
+<li>Return to the dashboard to see a measured roadmap.</li>
+</ol>
+<h2>Major implemented features</h2>
+<h3>Personal account</h3>
+<p>Students can register, log in, receive a one-day JSON Web Token, and view their profile. Passwords are hashed with bcrypt. The frontend stores the token in browser local storage.</p>
+<h3>Field and career selection</h3>
+<p>Students can search fields and save a field. They can browse careers, see career descriptions, and select a career. Selecting a career also updates the student's field and career goal in the database.</p>
+<h3>Skill assessment</h3>
+<p>The system compares the selected career's required skills with levels saved in the student's profile. It shows required skills, skills the student has, and missing skills. The frontend also links relevant build activities to each skill.</p>
+<p>The skill-level choices are Not Acquired, Beginner, Intermediate, Advanced, and Expert. Topic-level assessment code exists, but the topic tables are not included in the main SQL schema.</p>
+<h3>Learning resources and projects</h3>
+<p>The Build page loads learning resources and practical projects associated with the student's selected career. Resources include course, tutorial, guideline, and documentation examples. Projects include practical instructions and difficulty levels.</p>
+<p>The frontend supports progress controls and project evidence URLs. Database support exists, but the main schema does not show the unique constraints needed by some upsert queries.</p>
+<h3>Experience history</h3>
+<p>Students can add, update, and delete their internships, research, volunteering, part-time work, employment, or other experience. Each entry can contain a location, description, skills gained, dates, status, and evidence URL.</p>
+<h3>Opportunities</h3>
+<p>The Opportunities page loads opportunities for the student's selected career. Seeded examples cover internships, research, volunteering, and courses. The page provides local search and filters by type and country.</p>
+<h3>Alumni and mentorship</h3>
+<p>Students can view alumni associated with their selected career and send mentorship requests. Alumni can update a profile and accept or decline incoming requests. A student may cancel an active accepted mentorship; other request operations are also present in the API.</p>
+<h3>Student dashboard</h3>
+<p>The dashboard calculates a visible roadmap from field choice, career choice, skill coverage, learning activity, experience, and optional opportunity/alumni steps.</p>
+<h3>Administration</h3>
+<p>Administrators can manage users, careers, fields, skills, career skill requirements, opportunities, practical projects, learning resources, mentorship records, and alumni archive/restore operations. Superadministrators have additional archive and role-demotion controls.</p>
+<h2>Student journey example</h2>
+<p>A Biology student joins SNV Pathway, selects Biology, and explores a Data Analyst role. The platform shows five required skills, including Excel, SQL, Python, Statistics, and Data Analysis. The student records beginner Excel and missing SQL. The system presents a skill gap and links Excel/SQL learning activities. The student marks a SQL project as in progress, records evidence, explores an internship, and requests mentorship from an alumni Data Analyst.</p>
+<h2>Unique selling proposition</h2>
+<p>SNV Pathway's verified differentiator is not a claim of artificial intelligence. It is the connection of one student's profile to a complete career pathway: field, career, skill requirements, learning resources, projects, experience, opportunities, alumni, and mentorship.</p>
+<h2>Current development status</h2>
+<p>Core student and administration workflows are implemented. Authentication, career selection, skill gap calculation, resources, projects, opportunities, experience, alumni, mentorship, and dashboard logic are present in source code.</p>
+<p>Some functions should be described as implemented but not fully verified: seeded topic assessment, learning progress upserts, and live external data validity. The project does not include automated test suites or a Docker setup in the visible workspace.</p>
+<h2>Future opportunities</h2>
+<ul>
+<li>Add real employer and university partnerships.</li>
+<li>Validate opportunities and provide an opportunity-review process.</li>
+<li>Complete and seed topic-level assessments.</li>
+<li>Add notifications and mentor scheduling.</li>
+<li>Add progress recommendations beyond fixed skill mappings.</li>
+<li>Add analytics and student outcome measurement.</li>
+<li>Support more fields, careers, universities, and countries.</li>
+<li>Improve account security, including password recovery and stronger deployment settings.</li>
+</ul><hr><h1>Non-Technical Presentation Guide</h1>
+<h2>How to explain SNV Pathway</h2>
+<p>Think of SNV Pathway as a guided career planning service for science students. It does not replace teachers or employers. It organizes the student's next steps and shows where to focus.</p>
+<h2>Major feature explanations</h2>
+<h3>Registration and login</h3>
+<ul>
+<li><strong>What:</strong> A private account for a student, alumnus, administrator, or superadministrator.</li>
+<li><strong>Problem:</strong> Users need a personal place to save choices and progress.</li>
+<li><strong>How:</strong> Register with name, email, and password, then log in.</li>
+<li><strong>Example:</strong> A student creates an account and sees her own career goal when she returns.</li>
+<li><strong>Judge sentence:</strong> "SNV Pathway gives each user an account so choices and progress belong to that person."</li>
+</ul>
+<h3>Field of study</h3>
+<ul>
+<li><strong>What:</strong> The student's academic area, such as Biology or Agronomy.</li>
+<li><strong>Problem:</strong> A general career list is too broad.</li>
+<li><strong>How:</strong> Search for a field and save it.</li>
+<li><strong>Example:</strong> An Agronomy student chooses Agronomy and sees careers linked to that field.</li>
+<li><strong>Judge sentence:</strong> "The field of study personalizes the rest of the pathway."</li>
+</ul>
+<h3>Career exploration</h3>
+<ul>
+<li><strong>What:</strong> A list of careers linked to fields.</li>
+<li><strong>Problem:</strong> Students may not know which roles their degree can lead to.</li>
+<li><strong>How:</strong> Browse career descriptions and select a goal.</li>
+<li><strong>Example:</strong> A Biology student may explore Data Analyst or Research Scientist.</li>
+<li><strong>Judge sentence:</strong> "The platform turns a broad degree into specific career options."</li>
+</ul>
+<h3>Skill assessment</h3>
+<ul>
+<li><strong>What:</strong> A comparison of required career skills with the student's selected skill levels.</li>
+<li><strong>Problem:</strong> Students can be motivated but do not know what they lack.</li>
+<li><strong>How:</strong> Choose a level for each required skill.</li>
+<li><strong>Example:</strong> SQL is missing, while Excel is marked as Beginner.</li>
+<li><strong>Judge sentence:</strong> "Skill assessment identifies both strengths and gaps instead of giving generic advice."</li>
+</ul>
+<h3>Learning resources</h3>
+<ul>
+<li><strong>What:</strong> External courses, tutorials, documents, or guidelines linked to a career or skill.</li>
+<li><strong>Problem:</strong> Useful material is scattered across the internet.</li>
+<li><strong>How:</strong> Open the Build page and choose a resource.</li>
+<li><strong>Example:</strong> An Excel resource teaches formulas and charts.</li>
+<li><strong>Judge sentence:</strong> "Resources give the student a starting point for a missing skill."</li>
+</ul>
+<h3>Practical projects</h3>
+<ul>
+<li><strong>What:</strong> Hands-on assignments linked to careers and skills.</li>
+<li><strong>Problem:</strong> Watching content does not prove readiness.</li>
+<li><strong>How:</strong> Read instructions, update progress, and save evidence.</li>
+<li><strong>Example:</strong> A student creates a sales analysis and provides an evidence URL.</li>
+<li><strong>Judge sentence:</strong> "Practical projects help students build evidence, not only knowledge."</li>
+</ul>
+<h3>Experience records</h3>
+<ul>
+<li><strong>What:</strong> A student's work and activity history.</li>
+<li><strong>Problem:</strong> Students may forget or underdescribe relevant experience.</li>
+<li><strong>How:</strong> Add internships, research, volunteering, work, or other activities.</li>
+<li><strong>Example:</strong> A student records a laboratory internship and gained skills.</li>
+<li><strong>Judge sentence:</strong> "Experience records show progress in a way that can be reviewed or reused."</li>
+</ul>
+<h3>Opportunities</h3>
+<ul>
+<li><strong>What:</strong> Internships, research, volunteering, and courses associated with a career.</li>
+<li><strong>Problem:</strong> Students struggle to find relevant opportunities.</li>
+<li><strong>How:</strong> Open Opportunities to search and filter career matches.</li>
+<li><strong>Example:</strong> A Data Analyst sees a data analysis internship.</li>
+<li><strong>Judge sentence:</strong> "Opportunities are filtered around the student's chosen career."</li>
+</ul>
+<h3>Alumni and mentorship</h3>
+<ul>
+<li><strong>What:</strong> Profiles of graduates and a request-and-response process.</li>
+<li><strong>Problem:</strong> Students need contact with people who have completed a similar transition.</li>
+<li><strong>How:</strong> Find an alumnus, send a message, and wait for a response.</li>
+<li><strong>Example:</strong> A student asks a Data Analyst about interview preparation.</li>
+<li><strong>Judge sentence:</strong> "Alumni connect career theory to lived experience."</li>
+</ul>
+<h3>Dashboard roadmap</h3>
+<ul>
+<li><strong>What:</strong> A visual summary of completed and next steps.</li>
+<li><strong>Problem:</strong> Students need a sequence, not a collection of pages.</li>
+<li><strong>How:</strong> The dashboard combines saved profile choices and progress.</li>
+<li><strong>Example:</strong> Choose field and career first, then assess skills, then build experience.</li>
+<li><strong>Judge sentence:</strong> "The dashboard becomes a personalized checklist for the student's journey."</li>
+</ul>
+<h3>Administration</h3>
+<ul>
+<li><strong>What:</strong> A protected workspace for adding and maintaining platform content.</li>
+<li><strong>Problem:</strong> Careers and opportunities become outdated if no team controls them.</li>
+<li><strong>How:</strong> Administrators update users and content; superadministrators have restricted promotion and archive actions.</li>
+<li><strong>Judge sentence:</strong> "An administration area helps the platform remain maintainable."</li>
+</ul>
+<h2>Simple glossary</h2>
+<ul>
+<li><strong>Platform:</strong> A website or software service that people use to complete a task.</li>
+<li><strong>Dashboard:</strong> A summary screen showing important information and next actions.</li>
+<li><strong>Database:</strong> Organized digital storage for accounts, careers, skills, and progress.</li>
+<li><strong>Career pathway:</strong> A sequence from study, through skills and experience, to a career role.</li>
+<li><strong>Skill gap:</strong> A skill required for a career that the student does not yet have or has not sufficiently developed.</li>
+<li><strong>Authentication:</strong> The process of checking that a person is who they claim to be.</li>
+<li><strong>Authorization:</strong> Checking what an authenticated person is allowed to do.</li>
+<li><strong>API:</strong> A defined way for the website to request information or save changes through the server.</li>
+<li><strong>Frontend:</strong> The part students see and interact with in the browser.</li>
+<li><strong>Backend:</strong> The server logic that receives requests and communicates with the database.</li>
+<li><strong>Alumni:</strong> People who previously studied at or attended the institution.</li>
+<li><strong>Mentorship:</strong> Guidance from an experienced person to a student.</li>
+<li><strong>Internship:</strong> Temporary supervised work experience.</li>
+<li><strong>Artificial intelligence:</strong> A system designed to learn patterns or create decisions. SNV Pathway does not currently claim AI-based recommendations. Career and skill matches are database rules and explicit mappings.</li>
+</ul><hr><h1>Hackathon Pitch Script</h1>
+<h2>2-minute pitch</h2>
+<p>"Imagine a student who has almost finished university. They have worked hard, passed examinations, and earned a science degree. Yet when they think about life after graduation, one question remains: what should I do next?</p>
+<p>They can search general career websites or ask friends, but most advice is not connected to their degree, their skills, or their country. The result is uncertainty.</p>
+<p>SNV Pathway turns that uncertainty into a guided journey.</p>
+<p>The student begins by choosing a field of study and exploring careers related to that field. They select a career goal. The platform compares that goal with the skills required and records what the student already knows. It then identifies the skill gaps and connects them to relevant learning resources and practical projects.</p>
+<p>As the student progresses, they can record internships, volunteering, research, or other experience. They can also view opportunities linked to their chosen career and connect with alumni for mentorship.</p>
+<p>The dashboard brings everything together as a personalized roadmap. It shows the student's field, career goal, skill progress, learning activities, experience, opportunities, and next step.</p>
+<p>SNV Pathway is different because it connects the full pathway instead of offering a career list or job list alone. It is built around the student's real choices and stored progress.</p>
+<p>For students, it brings clarity and direction. For administrators, it provides a structured way to maintain fields, careers, skills, resources, projects, and opportunities.</p>
+<p>The platform's core workflows are already implemented. The next step after the hackathon is to validate content, expand real opportunities and partnerships, and add stronger assessment and outcome tracking.</p>
+<p>SNV Pathway is more than a career directory. It is a practical bridge from study to career readiness."</p>
+<h2>3-minute pitch</h2>
+<p>"A few weeks before graduation, a student still does not know which career to pursue or which skills to develop. This student is not lazy or lacking ability. They are navigating a gap between completing academic study and becoming career-ready.</p>
+<p>Traditional options do not solve the whole problem. A course catalogue describes subjects, but not career pathways. A general job portal presents vacancies, but not the skills that led to them. Career advice may be personal, but it is difficult to scale. Students are left to combine these sources themselves.</p>
+<p>SNV Pathway brings these parts into one accessible journey.</p>
+<p>The student starts with a field of study. The platform shows careers associated with that field and lets the student choose one as a goal. For example, a Biology student can explore Data Analyst or Research Scientist.</p>
+<p>Once a career is selected, the student sees its required skills and records current levels. The system identifies skills they have and skills they need to develop. It also connects missing skills to learning resources and practical projects.</p>
+<p>The student then records practical experience, such as an internship, research activity, volunteering, or employment. Opportunities connected to the chosen career appear on the Opportunities page. The student can also find alumni associated with that career and request mentorship.</p>
+<p>The dashboard turns these actions into a roadmap. It checks whether the field and career are chosen, whether required skills are recorded, whether learning activities are complete, whether experience exists, and whether optional opportunities or alumni connections are being explored.</p>
+<p>Administrators maintain fields, careers, skills, career requirements, resources, projects, and opportunities. They can also manage users and mentorship data. Superadministrators have restricted controls for archive and role management.</p>
+<p>What makes SNV Pathway meaningful is that the features are connected. A career is not an isolated description. It is linked to required skills, build activities, opportunities, and alumni. This gives a student a sequence of actions rather than a collection of suggestions.</p>
+<p>The current platform already implements account registration and login, field and career selection, career-specific skill gaps, learning and project progress, experience records, opportunities, alumni, mentorship, dashboards, and administration.</p>
+<p>The project does not use artificial intelligence today. It uses structured database relationships and mappings. It should not be presented as an automated intelligence system.</p>
+<p>SNV Pathway can create value for students, universities, alumni, employers, and learning providers. It can help students explain what they are developing, help institutions understand career interests, and help mentors and employers reach students with relevant direction.</p>
+<p>The next stage is to validate real opportunities, expand career coverage, complete topic-level assessment, and measure student outcomes.</p>
+<p>SNV Pathway gives students a clear answer to a difficult question: your degree is the starting point. Here is the path from here."</p>
+<h2>5-minute pitch</h2>
+<p>"At graduation, or even before it, a student often asks the same question: what am I qualified to do next?</p>
+<p>They may have studied Biology, Agronomy, Environmental Science, Food Science, or Biochemistry. They may have good subjects and strong effort, but still lack a clear link between their field, a specific career role, the skills required, and a realistic next action.</p>
+<p>This is the gap SNV Pathway addresses. It is a web platform that creates a guided path for science students.</p>
+<p>The problem is not simply that information is unavailable. Career information exists in universities, social media, job sites, course platforms, and professional networks. The challenge is that these sources do not work together. A student may find a job advertisement but not understand the required skills. A student may complete a course but not know whether it is relevant. Advice may be useful, but it is not stored as the student's own pathway.</p>
+<p>Our solution begins with the student's profile. The student registers, logs in, and chooses a field of study. The platform then displays careers associated with that field. After reviewing a career, the student selects a career goal.</p>
+<p>The selected career has mapped skills. The student records whether a skill is not acquired, beginner, intermediate, advanced, or expert. The platform compares the career requirements with the student's saved levels and shows skill gaps.</p>
+<p>The Build module connects these results to learning resources and practical projects. Resources include courses, tutorials, documentation, and guidelines. Projects give the student an assignment and instructions. The system records whether an activity is not started, in progress, or completed, and practical projects can include evidence.</p>
+<p>The student can also record experience. Experience types include internships, research, volunteering, part-time work, employment, and other work. The profile can include locations, dates, descriptions, skills gained, status, and evidence.</p>
+<p>The Opportunities module lists career-related internships, research activities, volunteering, and courses. It allows the student to search and filter locally, for example by type or country.</p>
+<p>Alumni create another type of connection. When an alumnus is linked to a career, students can view the profile and send a mentorship request. Alumni can update their own information and respond to requests.</p>
+<p>The student dashboard presents the full journey. It identifies completed actions and suggests the next step. The road map includes field selection, career selection, skill assessment, learning activities, experience, opportunities, and alumni connection.</p>
+<p>SNV Pathway is not generic career advice. It connects a student's field, career goal, required skills, learning, projects, experience, opportunities, and mentorship.</p>
+<p>Our administration workspace supports the people maintaining this information. Administrators can manage fields, careers, skills, opportunities, resources, projects, mentorship records, and users. Superadministrators have extra controls for promoting roles, archiving alumni, and restoring profiles.</p>
+<p>We should be honest about the current stage. The core student and admin workflows are implemented in code. The project has not yet been validated by a large user group or test suite. It should not be presented as using artificial intelligence. Its recommendations are based on explicit database relationships and fixed mappings. Some topic-assessment and database setup areas need additional verification before they can be demonstrated as fully complete.</p>
+<p>The opportunity to expand is substantial. A university can configure careers for its own programs. Employers can provide opportunities. Alumni can share guidance. Student outcomes can be measured through completed skills, experience, and career changes.</p>
+<p>After the hackathon, the next priorities would be to validate the database setup, complete topic-level assessments, improve security and deployment, verify real opportunities, and recruit pilot students and institutions.</p>
+<p>The pitch in one sentence is that SNV Pathway helps students move from an academic field to a practical career roadmap.</p>
+<p>It is not a promise that every student will find employment. It is a platform that helps students become better informed, better prepared, and better connected.</p>
+<p>SNV Pathway: turn study into direction."</p><hr><h1>Live Product Demonstration Guide</h1>
+<h2>Before the demonstration</h2>
+<ol>
+<li>Start PostgreSQL and confirm its environment variables are available.</li>
+<li>Start the backend with <code>npm start</code> inside <code>backend</code>.</li>
+<li>Open the frontend through a local server or VS Code preview. The frontend expects the API at <code>http://localhost:5000/api</code>.</li>
+<li>Use a prepared student account with no confusion about old profile data.</li>
+<li>Record the password only for the local demo; do not display it publicly.</li>
+<li>Preselect the sample data that you intend to demonstrate.</li>
+</ol>
+<h2>Full student journey</h2>
+<h3>1. Login</h3>
+<ul>
+<li><strong>Open:</strong> <code>frontend/logIn.html</code>.</li>
+<li><strong>Click:</strong> Enter demo email and password, then Sign In.</li>
+<li><strong>See:</strong> The student dashboard.</li>
+<li><strong>Say:</strong> "Each student receives an account with a personal field, career goal, skills, and progress."</li>
+<li><strong>Problem solved:</strong> Keeps choices private and connected to one student.</li>
+<li><strong>Backend evidence:</strong> <code>/api/auth/login</code>, <a href="../../backend/controllers/authController.js">authController.js</a>, and JWT middleware.</li>
+<li><strong>Transition:</strong> "We begin by setting the student's field."</li>
+</ul>
+<h3>2. Dashboard</h3>
+<ul>
+<li><strong>Open:</strong> <code>frontend/dashboard.html</code> after login.</li>
+<li><strong>Click:</strong> Read the welcome, profile, career, and roadmap sections.</li>
+<li><strong>See:</strong> A personalized list of next steps.</li>
+<li><strong>Say:</strong> "The dashboard is the roadmap. It calculates current milestones from the student's saved data."</li>
+<li><strong>Problem solved:</strong> Turns several separate actions into an ordered journey.</li>
+<li><strong>Available now:</strong> Field, career, skills, learning, experience, opportunities, and alumni indicators.</li>
+<li><strong>Transition:</strong> "The first milestone is the student's academic field."</li>
+</ul>
+<h3>3. Choose a field</h3>
+<ul>
+<li><strong>Open:</strong> <code>fields.html</code>.</li>
+<li><strong>Click:</strong> Search for Biology, then save that field.</li>
+<li><strong>See:</strong> Five seeded fields in the current database and a success message.</li>
+<li><strong>Say:</strong> "A field narrows the career choices and personalizes the journey."</li>
+<li><strong>Problem solved:</strong> Replaces an unrelated general career list.</li>
+<li><strong>Transition:</strong> "Next, we choose a career related to that field."</li>
+</ul>
+<h3>4. Explore careers</h3>
+<ul>
+<li><strong>Open:</strong> <code>careers.html</code>.</li>
+<li><strong>Click:</strong> A career card, such as Data Analyst.</li>
+<li><strong>See:</strong> Career title, description, and Select Career button.</li>
+<li><strong>Say:</strong> "The student is choosing a direction, not declaring a final job."</li>
+<li><strong>Problem solved:</strong> Gives specific career options.</li>
+<li><strong>Transition:</strong> "The career also reveals its required skills."</li>
+</ul>
+<h3>5. Assess skills</h3>
+<ul>
+<li><strong>Open:</strong> <code>skills.html</code>.</li>
+<li><strong>Click:</strong> Set each skill level. Use Beginner or Intermediate for some and "I don't have this skill yet" for missing skills.</li>
+<li><strong>See:</strong> Required skills, Skills you have, Skills to develop, and per-skill build links.</li>
+<li><strong>Say:</strong> "The platform compares what a career requires with what this student has recorded."</li>
+<li><strong>Problem solved:</strong> Identifies practical gaps.</li>
+<li><strong>Caution:</strong> Topic assessments may not appear if <code>skill_topics</code> and <code>student_skill_topics</code> are not created in the live database.</li>
+<li><strong>Transition:</strong> "Each gap can now lead to a learning action."</li>
+</ul>
+<h3>6. Explore learning resources</h3>
+<ul>
+<li><strong>Open:</strong> <code>build.html</code>.</li>
+<li><strong>Click:</strong> A resource card and open its external link.</li>
+<li><strong>See:</strong> Learning resources matched to the career and saved progress controls.</li>
+<li><strong>Say:</strong> "Resources provide a starting point for a selected skill."</li>
+<li><strong>Problem solved:</strong> Organizes learning information.</li>
+<li><strong>Transition:</strong> "Knowledge becomes more convincing through practice."</li>
+</ul>
+<h3>7. Work on practical projects</h3>
+<ul>
+<li><strong>Open:</strong> <code>build.html</code>, scroll to Practical Projects.</li>
+<li><strong>Click:</strong> Set a project to In Progress or Completed and add an evidence URL if supported.</li>
+<li><strong>See:</strong> Progress totals and project status.</li>
+<li><strong>Say:</strong> "A project lets the student turn learning into evidence."</li>
+<li><strong>Caution:</strong> Confirm that the live database has the unique constraints used by the progress upsert queries.</li>
+<li><strong>Transition:</strong> "A student should also record experiences outside the platform."</li>
+</ul>
+<h3>8. Record experience</h3>
+<ul>
+<li><strong>Open:</strong> <code>experience.html</code>.</li>
+<li><strong>Click:</strong> Add Experience.</li>
+<li><strong>See:</strong> Fields for type, title, organization, dates, description, skills, status, and evidence.</li>
+<li><strong>Say:</strong> "Experience records collect internships, volunteering, research, work, or other relevant activities."</li>
+<li><strong>Problem solved:</strong> Makes prior progress visible.</li>
+<li><strong>Transition:</strong> "The next step is an opportunity aligned with the career."</li>
+</ul>
+<h3>9. Discover opportunities</h3>
+<ul>
+<li><strong>Open:</strong> <code>opportunities.html</code>.</li>
+<li><strong>Click:</strong> Search or filter by type/country.</li>
+<li><strong>See:</strong> Seeded opportunities for the selected career.</li>
+<li><strong>Say:</strong> "The page limits opportunities to the student's career goal."</li>
+<li><strong>Caution:</strong> The seeded URLs use example domains. Do not describe them as verified employer offers.</li>
+<li><strong>Transition:</strong> "Career direction is also helped by people with lived experience."</li>
+</ul>
+<h3>10. Connect with alumni</h3>
+<ul>
+<li><strong>Open:</strong> <code>alumni.html</code>.</li>
+<li><strong>Click:</strong> An alumnus card and send a mentorship request.</li>
+<li><strong>See:</strong> Alumni details and mentorship controls.</li>
+<li><strong>Say:</strong> "The platform connects a student to alumni associated with the same career."</li>
+<li><strong>Caution:</strong> The sample alumni are seeded test profiles, not verified partnerships.</li>
+<li><strong>Transition:</strong> "Finally, return to the roadmap."</li>
+</ul>
+<h3>11. Track progress</h3>
+<ul>
+<li><strong>Open:</strong> <code>dashboard.html</code>.</li>
+<li><strong>See:</strong> Updated roadmap status and counts.</li>
+<li><strong>Say:</strong> "The roadmap summarizes whether the student has completed or still needs each major milestone."</li>
+<li><strong>Problem solved:</strong> The student knows what to do next.</li>
+</ul>
+<h2>Short 2–3 minute demo</h2>
+<ol>
+<li>Show login and dashboard.</li>
+<li>Select Biology and Data Analyst.</li>
+<li>Show required skills and one missing skill.</li>
+<li>Open Build and a practical project.</li>
+<li>Show career opportunities.</li>
+<li>Show alumni/mentorship.</li>
+<li>Return to the dashboard and explain the roadmap.</li>
+</ol>
+<p>Do not attempt topic assessment or complex admin edits in a short demo unless the live database is confirmed.</p>
+<h2>Administration demo fallback</h2>
+<p>Only if time permits, open <code>Admin/index.html</code> and show:</p>
+<ul>
+<li>Dashboard counts.</li>
+<li>Careers or skills management.</li>
+<li>Opportunity management.</li>
+<li>User roles.</li>
+</ul>
+<p>If a superadministrator account is unavailable, do not demonstrate role promotion or alumni archive controls.</p><hr><h1>Hackathon Judges' Questions and Answers</h1>
+<p>Each answer provides a short response and a clarification.</p>
+<ol>
+<li><strong>What problem are you solving?</strong></li>
+<li>Short: We help students connect their field of study to careers, skills, learning, experience, opportunities, and mentorship.</li>
+<li>
+<p>Detail: The sources of career information are fragmented. SNV Pathway organizes a sequence of actions around one student profile.</p>
+</li>
+<li>
+<p><strong>Who are your target users?</strong></p>
+</li>
+<li>Short: University science students, alumni, mentors, and platform administrators.</li>
+<li>
+<p>Detail: The implemented role names are student, alumni, admin, and superadmin.</p>
+</li>
+<li>
+<p><strong>Why is this problem important?</strong></p>
+</li>
+<li>Short: Students need direction and practical evidence after academic study.</li>
+<li>
+<p>Detail: Without a clear role and skill target, students may choose irrelevant courses or struggle to explain readiness.</p>
+</li>
+<li>
+<p><strong>How do students currently solve this problem?</strong></p>
+</li>
+<li>Short: Through course advisers, friends, general job sites, social media, and personal experience.</li>
+<li>
+<p>Detail: These sources are separate and do not maintain one personal roadmap.</p>
+</li>
+<li>
+<p><strong>How does SNV Pathway work?</strong></p>
+</li>
+<li>Short: Students select a field and career, assess skills, complete learning actions, record experience, view opportunities, and connect with alumni.</li>
+<li>
+<p>Detail: The backend stores these choices and exposes protected or public API routes.</p>
+</li>
+<li>
+<p><strong>What makes the platform different?</strong></p>
+</li>
+<li>Short: It links the full career journey rather than presenting isolated career or job lists.</li>
+<li>
+<p>Detail: A career is mapped to skills, resources, projects, opportunities, and alumni.</p>
+</li>
+<li>
+<p><strong>Why would students use it?</strong></p>
+</li>
+<li>Short: It gives a clear list of next steps.</li>
+<li>
+<p>Detail: The dashboard summarizes their progress and links to relevant actions.</p>
+</li>
+<li>
+<p><strong>How does it recommend careers?</strong></p>
+</li>
+<li>Short: Careers are matched to the selected field of study.</li>
+<li>
+<p>Detail: A career belongs to a field in the database. The frontend lists careers and lets the student select one. It does not infer a career from personality or performance.</p>
+</li>
+<li>
+<p><strong>How does it identify skill gaps?</strong></p>
+</li>
+<li>Short: It compares the career's required skills with levels saved by the student.</li>
+<li>
+<p>Detail: Required skills with no student level are missing. Saved levels are displayed as Beginner through Expert.</p>
+</li>
+<li>
+<p><strong>Does it use artificial intelligence?</strong></p>
+<ul>
+<li>Short: No AI model or AI recommendation engine is implemented.</li>
+<li>Detail: Recommendations are explicit SQL relationships and mappings.</li>
+</ul>
+</li>
+<li>
+<p><strong>What technologies did you use?</strong></p>
+<ul>
+<li>Short: HTML, CSS, JavaScript, Bootstrap, Express.js, PostgreSQL, and JSON Web Tokens.</li>
+<li>Detail: bcrypt hashes passwords; cors enables browser/API communication.</li>
+</ul>
+</li>
+<li>
+<p><strong>Where is information stored?</strong></p>
+<ul>
+<li>Short: In PostgreSQL.</li>
+<li>Detail: Tables cover users, fields, careers, skills, opportunities, alumni, mentorship, resources, projects, progress, and experience.</li>
+</ul>
+</li>
+<li>
+<p><strong>How are accounts protected?</strong></p>
+<ul>
+<li>Short: Passwords are hashed and protected routes require a JWT.</li>
+<li>Detail: Admin routes perform a database role check. Superadmin-only operations have an extra middleware check.</li>
+</ul>
+</li>
+<li>
+<p><strong>Can it work on mobile devices?</strong></p>
+<ul>
+<li>Short: The interface uses responsive Bootstrap layouts.</li>
+<li>Detail: It has not been through a formal mobile device test suite.</li>
+</ul>
+</li>
+<li>
+<p><strong>How could the project become sustainable?</strong></p>
+<ul>
+<li>Short: Universities could manage content through subscriptions or institutional partnerships.</li>
+<li>Detail: Alumni, employers, course providers, or sponsored opportunities could also support operations, but no revenue model is implemented.</li>
+</ul>
+</li>
+<li>
+<p><strong>Who could pay for the service?</strong></p>
+<ul>
+<li>Short: Universities or education programs are the clearest potential customers.</li>
+<li>Detail: Student access could be institutional or freely available depending on the strategy.</li>
+</ul>
+</li>
+<li>
+<p><strong>How could universities benefit?</strong></p>
+<ul>
+<li>Short: They could give students a shared career journey and understand interests.</li>
+<li>Detail: Universities could customize fields and careers and monitor aggregate progress.</li>
+</ul>
+</li>
+<li>
+<p><strong>How could employers benefit?</strong></p>
+<ul>
+<li>Short: They could publish relevant opportunities and identify prepared candidates.</li>
+<li>Detail: Employer verification and candidate sharing are not implemented.</li>
+</ul>
+</li>
+<li>
+<p><strong>How could the project expand?</strong></p>
+<ul>
+<li>Short: Add fields, countries, career mappings, real opportunities, mentor tools, and outcome analytics.</li>
+<li>Detail: The content structure is broad enough to support more fields, although every expansion needs database and interface work.</li>
+</ul>
+</li>
+<li>
+<p><strong>How will you measure success?</strong></p>
+<ul>
+<li>Short: Field and career completion, skill progress, project completion, experience additions, opportunity views, and mentorship outcomes.</li>
+<li>Detail: No formal outcome analytics or dashboard reporting has been added for real users.</li>
+</ul>
+</li>
+<li>
+<p><strong>Can it serve multiple universities?</strong></p>
+<ul>
+<li>Short: In the current form, content is shared in one database.</li>
+<li>Detail: Multi-university tenant separation, university accounts, and separate branding are future work.</li>
+</ul>
+</li>
+<li>
+<p><strong>Can it support students in different countries?</strong></p>
+<ul>
+<li>Short: Country and location fields exist for opportunities and alumni.</li>
+<li>Detail: Localization, currency, labor data, and regional career mappings are not implemented.</li>
+</ul>
+</li>
+<li>
+<p><strong>What are the current limitations?</strong></p>
+<ul>
+<li>Short: Topic setup gaps, no automated tests, seed-only content, and limited external validation.</li>
+<li>Detail: The main SQL schema lacks topic-assessment tables despite controller references, and some progress constraints are not visible.</li>
+</ul>
+</li>
+<li>
+<p><strong>What happens if a recommendation is inaccurate?</strong></p>
+<ul>
+<li>Short: A student should treat it as guidance, not a guarantee.</li>
+<li>Detail: Currently, career and skill mappings are manually stored database relationships. Administrators should review and update them.</li>
+</ul>
+</li>
+<li>
+<p><strong>How do you ensure opportunities are legitimate?</strong></p>
+<ul>
+<li>Short: The current implementation stores opportunity URLs but does not verify them.</li>
+<li>Detail: Seed URLs are examples. Legitimate-platform operation needs validation, expiration review, reporting, and responsible moderation.</li>
+</ul>
+</li>
+<li>
+<p><strong>How do you ensure alumni profiles are real?</strong></p>
+<ul>
+<li>Short: Administrators promote users and maintain alumni records.</li>
+<li>Detail: The project has no external identity verification yet.</li>
+</ul>
+</li>
+<li>
+<p><strong>Why should judges select this project?</strong></p>
+<ul>
+<li>Short: It already demonstrates a complete connected student journey and clear practical value.</li>
+<li>Detail: It goes beyond a design proposal and includes accounts, profile settings, skill logic, learning progress, experience, alumni, and administration.</li>
+</ul>
+</li>
+<li>
+<p><strong>What happens next after the hackathon?</strong></p>
+<ul>
+<li>Short: Validate setup and data, pilot with students, improve reliability, and expand career coverage.</li>
+<li>Detail: Priorities include tests, topic tables, database constraints, real opportunity sources, and stronger security.</li>
+</ul>
+</li>
+<li>
+<p><strong>How is the system divided?</strong></p>
+<ul>
+<li>Short: Browser frontend, Express backend, and PostgreSQL database.</li>
+<li>Detail: The frontend calls the API using bearer tokens where authentication is required.</li>
+</ul>
+</li>
+<li>
+<p><strong>Is the data private?</strong></p>
+<ul>
+<li>Short: Personal records require login.</li>
+<li>Detail: Public career and opportunity routes do not all require authentication. Passwords are not returned. Deployment-level database security is an operational requirement.</li>
+</ul>
+</li>
+<li>
+<p><strong>Can administrators change content?</strong></p>
+<ul>
+<li>Short: Yes, for fields, careers, skills, opportunities, resources, projects, users, and mentorship records.</li>
+<li>Detail: Admin access is role protected and superadmin-only operations have additional restrictions.</li>
+</ul>
+</li>
+<li>
+<p><strong>What happens if a user has no career selected?</strong></p>
+<ul>
+<li>Short: The platform prompts the student to choose one.</li>
+<li>Detail: Career-dependent pages show no-career or unavailable states.</li>
+</ul>
+</li>
+<li>
+<p><strong>Is progress calculated automatically?</strong></p>
+<ul>
+<li>Short: Parts are calculated from stored status and skill data.</li>
+<li>Detail: There is no AI prediction; the dashboard checks database fields and counts.</li>
+</ul>
+</li>
+<li>
+<p><strong>Can alumni participate?</strong></p>
+<ul>
+<li>Short: Alumni can edit their profile and respond to mentorship requests.</li>
+<li>Detail: An alumni record must be linked to a user account.</li>
+</ul>
+</li>
+<li>
+<p><strong>Can students cancel mentorship requests?</strong></p>
+<ul>
+<li>Short: The API contains cancel behavior for accepted requests; the main frontend has edit and delete operations.</li>
+<li>Detail: Confirm the exact live route behavior before demonstrating it.</li>
+</ul>
+</li>
+<li>
+<p><strong>What is the strongest limitation?</strong></p>
+<ul>
+<li>Short: The project needs a validated database setup and real-world pilots.</li>
+<li>Detail: It also needs tests and quality checks before public deployment.</li>
+</ul>
+</li>
+<li>
+<p><strong>What has already been achieved?</strong></p>
+<ul>
+<li>Short: The core pages and APIs are implemented and the database has seed examples.</li>
+<li>Detail: Achievement should be described as prototype implementation, not proven impact.</li>
+</ul>
+</li>
+<li>
+<p><strong>What would you not claim?</strong></p>
+<ul>
+<li>Short: We would not claim AI, guaranteed employment, verified partnerships, or measured outcomes.</li>
+<li>Detail: These require implementation or evidence that the project does not currently provide.</li>
+</ul>
+</li>
+</ol><hr><h1>Simplified Technical Architecture</h1>
+<h2>System overview</h2>
+<p>SNV Pathway has three main parts:</p>
+<ol>
+<li><strong>Frontend:</strong> Browser pages for students, alumni, and administrators.</li>
+<li><strong>Backend:</strong> Express.js server handling requests and business logic.</li>
+<li><strong>Database:</strong> PostgreSQL storing persistent information.</li>
+</ol>
+<h2>Simple analogy</h2>
+<ul>
+<li>Frontend = reception desk: it receives the user's choices and displays results.</li>
+<li>Backend = office: it checks requests and performs work.</li>
+<li>Database = filing system: it stores users, careers, skills, and progress.</li>
+<li>API = telephone request process: the frontend asks the backend for information or saves changes.</li>
+<li>JWT = temporary access card: it shows that a logged-in user may enter protected areas.</li>
+</ul>
+<h2>Mermaid diagram</h2>
+<pre><code class="language-mermaid">flowchart LR
+    U[Student, Alumni, or Admin] --&gt; F[Browser Frontend]
+    F --&gt;|HTTPS API request| B[Express.js Backend]
+    B --&gt;|SQL queries| D[(PostgreSQL Database)]
+    D --&gt;|Stored records| B
+    B --&gt;|JSON response| F
+    F --&gt;|Browser display| U
+</code></pre>
+<h2>Frontend</h2>
+<p>The frontend is plain HTML, CSS, and JavaScript. Bootstrap and Bootstrap Icons provide layout and visual components.</p>
+<p>Student pages include:</p>
+<ul>
+<li><code>index.html</code></li>
+<li><code>register.html</code></li>
+<li><code>logIn.html</code></li>
+<li><code>dashboard.html</code></li>
+<li><code>fields.html</code></li>
+<li><code>careers.html</code></li>
+<li><code>skills.html</code></li>
+<li><code>build.html</code></li>
+<li><code>experience.html</code></li>
+<li><code>opportunities.html</code></li>
+<li><code>alumni.html</code></li>
+<li><code>alumni-profile.html</code></li>
+<li><code>alumni-mentorship.html</code></li>
+</ul>
+<p>The shared API module uses <code>http://localhost:5000/api</code> and sends a saved JWT as a bearer token. Role-related frontend guard logic redirects alumni away from student-only pages.</p>
+<h2>Backend</h2>
+<p>The Express server is started from <code>backend/server.js</code> on port 5000. It defines routes for authentication, users, fields, careers, skills, build resources, experiences, opportunities, alumni, mentorship, pathway data, and administration.</p>
+<p>The server uses:</p>
+<ul>
+<li><code>cors</code></li>
+<li><code>express.json</code></li>
+<li><code>bcrypt</code></li>
+<li><code>jsonwebtoken</code></li>
+<li><code>pg</code></li>
+<li><code>dotenv</code></li>
+</ul>
+<h2>Database</h2>
+<p>PostgreSQL stores core entities:</p>
+<ul>
+<li>fields</li>
+<li>users</li>
+<li>careers</li>
+<li>skills</li>
+<li>career skill requirements</li>
+<li>student skills</li>
+<li>opportunities</li>
+<li>alumni</li>
+<li>alumni careers</li>
+<li>mentorship requests</li>
+<li>learning resources</li>
+<li>practical projects</li>
+<li>student learning progress</li>
+<li>student experiences</li>
+</ul>
+<p>The skill controller also references <code>skill_topics</code> and <code>student_skill_topics</code>, but these tables are not created in the main visible <code>schema.sql</code>.</p>
+<h2>Authentication</h2>
+<p>Registration stores a bcrypt hash, not a plain password. Login compares the submitted password with the hash and issues a signed JWT valid for one day.</p>
+<p>Protected routes verify the bearer token and attach the user's ID and role to the request. Admin routes query the database again to confirm the admin or superadmin role.</p>
+<h2>How information moves</h2>
+<p>Example: selecting a career:</p>
+<ol>
+<li>The careers page asks the backend for careers.</li>
+<li>The student clicks a career.</li>
+<li>The frontend sends the career ID to <code>/api/users/career</code>.</li>
+<li>The backend starts a database transaction.</li>
+<li>It verifies the career and updates the student's career, field, and career goal.</li>
+<li>The database confirms the update.</li>
+<li>The frontend shows success and redirects to the dashboard.</li>
+</ol>
+<p>Example: skill gap:</p>
+<ol>
+<li>The frontend sends the career ID.</li>
+<li>The backend joins career skill requirements with saved student skills.</li>
+<li>Skills without a student level are marked missing.</li>
+<li>The backend returns totals and skill details.</li>
+</ol>
+<h2>Security mechanisms implemented</h2>
+<ul>
+<li>Password hashing with bcrypt.</li>
+<li>JWT verification for protected routes.</li>
+<li>Frontend route guards based on token role.</li>
+<li>Admin role verification against the users table.</li>
+<li>Superadmin checks for restricted operations.</li>
+<li>Input validation in several controllers.</li>
+<li>Parameterized SQL queries for many database operations.</li>
+<li>HTTP-level LinkedIn URL validation in the alumni profile update.</li>
+</ul>
+<h2>Security limitations</h2>
+<ul>
+<li>JWT fallback secret exists when <code>JWT_SECRET</code> is absent.</li>
+<li>Tokens are stored in browser local storage.</li>
+<li>CORS is broadly enabled by the server configuration.</li>
+<li>No formal test suite or deployment hardening configuration is visible.</li>
+<li>Database migration/setup needs review before public deployment.</li>
+</ul><hr><h1>Project Features and Development Status</h1>
+<h2>Fully implemented and verified</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>How it works</th>
+<th>Evidence</th>
+<th>Limitations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Student registration and login</td>
+<td>Saves a hashed password and issues a one-day JWT</td>
+<td><code>authController.js</code>, <code>authRoutes.js</code>, <code>auth.js</code></td>
+<td>No password recovery or email verification</td>
+</tr>
+<tr>
+<td>Field selection</td>
+<td>Lists fields and saves <code>field_id</code> on the user</td>
+<td><code>fields.js</code>, <code>fieldscontroller.js</code>, <code>userController.js</code></td>
+<td>Content depends on database seed</td>
+</tr>
+<tr>
+<td>Career selection</td>
+<td>Lists careers, validates selection, updates field and career goal</td>
+<td><code>careers.js</code>, <code>careerController.js</code>, <code>userController.js</code></td>
+<td>Career mappings are manually maintained</td>
+</tr>
+<tr>
+<td>Career skill gap</td>
+<td>Compares career requirements with student skill levels</td>
+<td><code>skillController.js</code>, <code>skills.js</code></td>
+<td>Basic presence/absence logic; no historical target-level model</td>
+</tr>
+<tr>
+<td>Student skill levels</td>
+<td>Saves Not Acquired, Beginner, Intermediate, Advanced, or Expert</td>
+<td><code>/api/skills/current-skills</code></td>
+<td>Not every career skill may be defined</td>
+</tr>
+<tr>
+<td>Career opportunities</td>
+<td>Filters opportunities by the student's career</td>
+<td><code>opportunities.js</code>, <code>opportunities.js</code> controller</td>
+<td>Seed URLs are examples; no verification lifecycle</td>
+</tr>
+<tr>
+<td>Alumni discovery</td>
+<td>Lists active alumni linked to the selected career</td>
+<td><code>alumni.js</code>, <code>alumni.js</code> controller</td>
+<td>Alumni do not include an external verification workflow</td>
+</tr>
+<tr>
+<td>Mentorship requests</td>
+<td>Students send requests; alumni respond</td>
+<td><code>mentershipRoute.js</code>, <code>mentorshipController.js</code></td>
+<td>Request workflows need live end-to-end testing</td>
+</tr>
+<tr>
+<td>Experience records</td>
+<td>Create, view, update, and delete student experience</td>
+<td><code>experience.js</code>, <code>experienceController.js</code></td>
+<td>No document upload; evidence is a URL</td>
+</tr>
+<tr>
+<td>Student dashboard</td>
+<td>Calculates displayed roadmap milestones</td>
+<td><code>dashboard.js</code>, <code>dashboard.html</code></td>
+<td>Progress is a prototype roadmap, not predictive planning</td>
+</tr>
+<tr>
+<td>Administration</td>
+<td>Protected admin CRUD and dashboard APIs</td>
+<td><code>adminRoutes.js</code>, <code>adminController.js</code>, <code>adminContentController.js</code></td>
+<td>Large UI/controller surface needs formal test coverage</td>
+</tr>
+<tr>
+<td>Role control</td>
+<td>Admin and superadmin middleware restrict operations</td>
+<td><code>adminMiddleware.js</code>, <code>superadminMiddleware.js</code></td>
+<td>Account setup requires database preparation</td>
+</tr>
+</tbody>
+</table>
+<h2>Implemented but not fully tested</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Purpose</th>
+<th>Evidence</th>
+<th>Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Learning resources</td>
+<td>Provides career/skill learning links</td>
+<td><code>buildcontroller.js</code>, <code>seed.sql</code>, <code>build.js</code></td>
+<td>End-to-end progress behavior depends on database constraints</td>
+</tr>
+<tr>
+<td>Practical projects</td>
+<td>Provides hands-on instructions and status tracking</td>
+<td><code>buildcontroller.js</code>, <code>seed.sql</code>, <code>build.js</code></td>
+<td>Project evidence is a URL; schema constraint validation needs confirmation</td>
+</tr>
+<tr>
+<td>Learning progress</td>
+<td>Stores status and evidence</td>
+<td><code>student_learning_progress</code> table</td>
+<td>No unique constraint is visible in <code>schema.sql</code>; upsert queries use conflict targets</td>
+</tr>
+<tr>
+<td>Skill topic assessment</td>
+<td>Displays topics, statuses, evidence notes, and suggested proficiency</td>
+<td><code>skillController.js</code>, <code>skills.js</code></td>
+<td><code>skill_topics</code> and <code>student_skill_topics</code> are absent from main schema</td>
+</tr>
+<tr>
+<td>Alumni profile management</td>
+<td>Allows an alumni account to maintain its profile</td>
+<td><code>alumni-profile.js</code>, <code>alumni.js</code> controller</td>
+<td>Live profile requires a linked seeded or admin-created record</td>
+</tr>
+<tr>
+<td>Alumni archive/restore</td>
+<td>Allows superadmins to archive and restore profiles</td>
+<td><code>adminRoutes.js</code>, <code>adminController.js</code></td>
+<td>Extra account setup needed</td>
+</tr>
+</tbody>
+</table>
+<h2>Partially implemented</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Implemented part</th>
+<th>Missing or uncertain part</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opportunity filtering</td>
+<td>Search and type/country filters exist on the frontend</td>
+<td>Public filter route may require at least one filter; no expired-opportunity validation</td>
+</tr>
+<tr>
+<td>Mentorship lifecycle</td>
+<td>Send, list, respond, edit, delete, and cancel routes exist</td>
+<td>Full route consistency and UI coverage should be tested</td>
+</tr>
+<tr>
+<td>Roadmap</td>
+<td>Five or more milestone types are checked</td>
+<td>Some steps are optional or unavailable and some endpoint errors are visual warnings</td>
+</tr>
+<tr>
+<td>Administration</td>
+<td>CRUD operations for major content</td>
+<td>Automated tests and migration consistency are missing</td>
+</tr>
+<tr>
+<td>Mobile responsiveness</td>
+<td>Bootstrap layouts are used</td>
+<td>Formal mobile testing and edge-device validation are absent</td>
+</tr>
+</tbody>
+</table>
+<h2>Planned or not yet implemented</h2>
+<p>These features are not operational and must not be presented as live:</p>
+<ul>
+<li>Artificial intelligence career matching.</li>
+<li>Verified employer or university partnerships.</li>
+<li>Real-time opportunity feeds.</li>
+<li>Opportunity legitimacy or expiration verification.</li>
+<li>AI-generated learning plans.</li>
+<li>Push notifications or email reminders.</li>
+<li>Password recovery and email verification.</li>
+<li>Automated mentor scheduling or video meetings.</li>
+<li>Multi-university or tenant support.</li>
+<li>Formal analytics and outcome measurement.</li>
+<li>Mobile applications.</li>
+<li>Certificate or credential verification.</li>
+<li>User-uploaded files and document storage.</li>
+<li>Automated tests and CI deployment.</li>
+</ul>
+<h2>Important implementation gaps</h2>
+<ol>
+<li><code>skill_topics</code> and <code>student_skill_topics</code> are referenced but absent from <code>schema.sql</code>.</li>
+<li><code>student_learning_progress</code> is missing visible unique constraints required for the controller upserts.</li>
+<li>The project has no visible test suite.</li>
+<li>Seed opportunity URLs are examples, not confirmed placements.</li>
+<li>There is a JWT fallback secret; deployment must set a strong <code>JWT_SECRET</code>.</li>
+<li>The database setup instructions are not complete enough to confirm all migrations in a fresh environment.</li>
+</ol><hr><h1>Presenter Cheat Sheet</h1>
+<h2>One-sentence explanation</h2>
+<p>SNV Pathway helps science students turn a field of study into a practical, personalized career roadmap.</p>
+<h2>30-second explanation</h2>
+<p>"SNV Pathway helps a student choose a field and career, identify missing skills, use relevant learning resources and projects, record experience, find career opportunities, and connect with alumni. It organizes the journey from study to career readiness."</p>
+<h2>Problem</h2>
+<p>Students have degree knowledge but often lack a clear link to a career role, required skills, practical actions, and relevant support.</p>
+<h2>Solution</h2>
+<p>One student account that combines:</p>
+<ul>
+<li>Field</li>
+<li>Career goal</li>
+<li>Skill assessment</li>
+<li>Learning resources</li>
+<li>Practical projects</li>
+<li>Experience</li>
+<li>Opportunities</li>
+<li>Alumni/mentorship</li>
+<li>Dashboard roadmap</li>
+</ul>
+<h2>Five major features</h2>
+<ol>
+<li>Field and career selection.</li>
+<li>Skill gap assessment.</li>
+<li>Learning resources and practical projects.</li>
+<li>Experience and career opportunities.</li>
+<li>Alumni mentorship and a personalized dashboard.</li>
+</ol>
+<h2>Target users</h2>
+<ul>
+<li>Science students.</li>
+<li>Alumni and mentors.</li>
+<li>Administrators and superadministrators.</li>
+</ul>
+<h2>Unique selling proposition</h2>
+<p>The platform connects a career to its skills, build activities, opportunities, experience, and alumni, rather than displaying each feature separately.</p>
+<h2>Three benefits</h2>
+<ol>
+<li><strong>Clarity:</strong> Students see one ordered pathway.</li>
+<li><strong>Action:</strong> Students know which skills and projects to develop.</li>
+<li><strong>Connection:</strong> Students can find career opportunities and alumni guidance.</li>
+</ol>
+<h2>Three limitations</h2>
+<ol>
+<li>Recommendations are database mappings, not AI.</li>
+<li>Topic-assessment and progress database setup need verification.</li>
+<li>Opportunities and alumni profiles are seeded examples, not verified partnerships.</li>
+</ol>
+<h2>Key technical facts</h2>
+<ul>
+<li>Frontend: HTML, CSS, JavaScript, Bootstrap.</li>
+<li>Backend: Express.js on port 5000.</li>
+<li>Database: PostgreSQL.</li>
+<li>Security: bcrypt password hashes and JWT access.</li>
+<li>API: The frontend calls <code>http://localhost:5000/api</code>.</li>
+</ul>
+<h2>Strong closing</h2>
+<p>"SNV Pathway helps students move from 'I have a degree' to 'I know my direction, my gaps, and my next step.'"</p>
+<h2>Difficult questions</h2>
+<p><strong>Is this AI?</strong></p>
+<p>No. It uses fixed database relationships and mappings, not an AI model.</p>
+<p><strong>Can you guarantee jobs?</strong></p>
+<p>No. The platform improves career preparation and connection, but employers and opportunity legitimacy are outside the current implementation.</p>
+<p><strong>Is it only for science students?</strong></p>
+<p>The current seed and user experience are science-focused, but the structure could expand to more fields.</p>
+<p><strong>Is the data complete?</strong></p>
+<p>No. It contains seed data and implemented workflows. Real partner data, verification, automated tests, and pilots are still needed.</p>
+<p><strong>What is the biggest gap?</strong></p>
+<p>The database setup for topic-level skill assessment and learning progress needs final verification, and real-world opportunity/alumni validation is required.</p><hr><h1>Hackathon Pitch Deck Content</h1>
+<h2>Slide 1 — SNV Pathway</h2>
+<p><strong>Exact text</strong></p>
+<ul>
+<li>SNV Pathway</li>
+<li>Turn study into direction</li>
+</ul>
+<p><strong>Visual</strong></p>
+<ul>
+<li>Student walking along a simple five-step path to a career role.</li>
+</ul>
+<p><strong>Speaker notes</strong></p>
+<p>Introduce the project as a career readiness platform for science students.</p>
+<p><strong>Main message</strong></p>
+<p>The project connects academic study with practical career action.</p>
+<hr />
+<h2>Slide 2 — The problem</h2>
+<p><strong>Exact text</strong></p>
+<ul>
+<li>A degree is only the starting point</li>
+<li>Students do not always know:</li>
+<li>Which career fits</li>
+<li>Which skills are required</li>
+<li>What to do next</li>
+</ul>
+<p><strong>Visual</strong></p>
+<ul>
+<li>A student's degree certificate surrounded by disconnected career, course, job, and social media icons.</li>
+</ul>
+<p><strong>Speaker notes</strong></p>
+<p>Explain that information exists but is fragmented.</p>
+<p><strong>Main message</strong></p>
+<p>Academic knowledge and career readiness are not automatically connected.</p>
+<hr />
+<h2>Slide 3 — Why existing approaches leave a gap</h2>
+<p><strong>Exact text</strong></p>
+<ul>
+<li>Career websites show options</li>
+<li>Job portals show vacancies</li>
+<li>Courses show content</li>
+<li>Advice is often informal</li>
+</ul>
+<p><strong>Visual</strong></p>
+<ul>
+<li>Four separate boxes with gaps between them.</li>
+</ul>
+<p><strong>Speaker notes</strong></p>
+<p>Emphasize that students must combine sources themselves.</p>
+<p><strong>Main message</strong></p>
+<p>Students need a linked, personal sequence.</p>
+<hr />
+<h2>Slide 4 — Our solution</h2>
+<p><strong>Exact text</strong></p>
+<ul>
+<li>One profile</li>
+<li>One career goal</li>
+<li>One practical roadmap</li>
+</ul>
+<p><strong>Visual</strong></p>
+<ul>
+<li>A simple student pathway: Field → Career → Skills → Build → Experience → Opportunities → Alumni.</li>
+</ul>
+<p><strong>Speaker notes</strong></p>
+<p>Introduce SNV Pathway and explain the one-journey model.</p>
+<p><strong>Main message</strong></p>
+<p>The platform brings disconnected decisions into one experience.</p>
+<hr />
+<h2>Slide 5 — How SNV Pathway works</h2>
+<p><strong>Exact text</strong></p>
+<ol>
+<li>Choose a field</li>
+<li>Choose a career</li>
+<li>Identify skill gaps</li>
+<li>Complete learning activities</li>
+<li>Track experience and opportunities</li>
+<li>Connect with alumni</li>
+</ol>
+<p><strong>Visual</strong></p>
+<ul>
+<li>Screenshot of the dashboard or a numbered smartphone-style mockup.</li>
+</ul>
+<p><strong>Speaker notes</strong></p>
+<p>Walk through the student journey.</p>
+<p><strong>Main message</strong></p>
+<p>The platform turns career planning into manageable steps.</p>
+<hr />
+<h2>Slide 6 — Core features</h2>
+<p><strong>Exact text</strong></p>
+<ul>
+<li>Personalized dashboard</li>
+<li>Career skill assessment</li>
+<li>Learning resources</li>
+<li>Practical projects</li>
+<li>Experience records</li>
+<li>Opportunities</li>
+<li>Alumni mentorship</li>
+<li>Administration</li>
+</ul>
+<p><strong>Visual</strong></p>
+<ul>
+<li>Eight concise feature cards.</li>
+</ul>
+<p><strong>Speaker notes</strong></p>
+<p>Highlight only features implemented in source code.</p>
+<p><strong>Main message</strong></p>
+<p>The platform covers planning, preparation, and connection.</p>
+<hr />
+<h2>Slide 7 — A student's journey</h2>
+<p><strong>Exact text</strong></p>
+<ul>
+<li>Biology student</li>
+<li>Chooses Data Analyst</li>
+<li>Missing: SQL</li>
+<li>Builds an SQL project</li>
+<li>Records internship experience</li>
+<li>Explores a matching opportunity</li>
+<li>Requests alumni mentorship</li>
+</ul>
+<p><strong>Visual</strong></p>
+<ul>
+<li>Use real seeded career and skill names.</li>
+</ul>
+<p><strong>Speaker notes</strong></p>
+<p>Tell the journey as a story.</p>
+<p><strong>Main message</strong></p>
+<p>The platform makes the next step concrete.</p>
+<hr />
+<h2>Slide 8 — Impact and value</h2>
+<p><strong>Exact text</strong></p>
+<ul>
+<li>Students gain clarity</li>
+<li>Universities see career interests</li>
+<li>Alumni share experience</li>
+<li>Employers reach prepared candidates</li>
+</ul>
+<p><strong>Visual</strong></p>
+<ul>
+<li>Four stakeholder circles around the student.</li>
+</ul>
+<p><strong>Speaker notes</strong></p>
+<p>Do not claim proven impact metrics. State the intended value.</p>
+<p><strong>Main message</strong></p>
+<p>The platform can benefit more than one stakeholder.</p>
+<hr />
+<h2>Slide 9 — Technology and feasibility</h2>
+<p><strong>Exact text</strong></p>
+<ul>
+<li>HTML, CSS, JavaScript</li>
+<li>Bootstrap</li>
+<li>Express.js</li>
+<li>PostgreSQL</li>
+<li>bcrypt + JWT</li>
+</ul>
+<p><strong>Visual</strong></p>
+<ul>
+<li>Simple three-layer architecture diagram.</li>
+</ul>
+<p><strong>Speaker notes</strong></p>
+<p>Explain the frontend, backend, database, and authentication.</p>
+<p><strong>Main message</strong></p>
+<p>The core is feasible with familiar web and database tools.</p>
+<hr />
+<h2>Slide 10 — Current status</h2>
+<p><strong>Exact text</strong></p>
+<ul>
+<li>Implemented:</li>
+<li>Accounts and roles</li>
+<li>Fields and careers</li>
+<li>Skill gaps</li>
+<li>Resources and projects</li>
+<li>Experience</li>
+<li>Opportunities</li>
+<li>Alumni and mentorship</li>
+<li>
+<p>Admin management</p>
+</li>
+<li>
+<p>To validate:</p>
+</li>
+<li>Topic assessment setup</li>
+<li>Progress constraints</li>
+<li>Real opportunity data</li>
+</ul>
+<p><strong>Visual</strong></p>
+<ul>
+<li>Green implemented list and amber validation list.</li>
+</ul>
+<p><strong>Speaker notes</strong></p>
+<p>Be transparent. No AI or partnership claims.</p>
+<p><strong>Main message</strong></p>
+<p>The core prototype exists and critical setup work remains.</p>
+<hr />
+<h2>Slide 11 — Future roadmap</h2>
+<p><strong>Exact text</strong></p>
+<ul>
+<li>Validate real opportunities</li>
+<li>Pilot with students</li>
+<li>Complete topic-level assessment</li>
+<li>Add notifications</li>
+<li>Expand fields and universities</li>
+<li>Add outcome analytics</li>
+</ul>
+<p><strong>Visual</strong></p>
+<ul>
+<li>Roadmap timeline with 3, 6, and 12 month labels only if these are presented as proposals, not commitments.</li>
+</ul>
+<p><strong>Speaker notes</strong></p>
+<p>Keep timelines flexible.</p>
+<p><strong>Main message</strong></p>
+<p>The next value comes from real data, users, and reliability.</p>
+<hr />
+<h2>Slide 12 — Closing</h2>
+<p><strong>Exact text</strong></p>
+<p>SNV Pathway</p>
+<p>From:
+- “I have a degree”</p>
+<p>To:
+- “I know my direction, my gaps, and my next step”</p>
+<p><strong>Visual</strong></p>
+<ul>
+<li>Empty landing page or student dashboard image.</li>
+</ul>
+<p><strong>Speaker notes</strong></p>
+<p>End with the strongest closing statement and call for pilot support.</p>
+<p><strong>Main message</strong></p>
+<p>A degree becomes a practical pathway.</p><hr><h1>SNV Pathway Hackathon Documentation</h1>
+<h2>Start here</h2>
+<ol>
+<li>Read <a href="02_NON_TECHNICAL_PRESENTATION_GUIDE.md">The Non-Technical Presentation Guide</a>.</li>
+<li>Practice with <a href="03_HACKATHON_PITCH_SCRIPT.md">The Hackathon Pitch Script</a>.</li>
+<li>Prepare the actual screen walk through <a href="04_LIVE_DEMO_GUIDE.md">The Live Product Demonstration Guide</a>.</li>
+<li>Use <a href="08_PRESENTER_CHEAT_SHEET.md">The Presenter Quick Reference</a> for final rehearsal.</li>
+<li>Use <a href="01_PROJECT_MASTER_GUIDE.md">The Project Master Guide</a> for deeper questions.</li>
+<li>Use <a href="05_HACKATHON_QA.md">Judges' Questions and Answers</a> for practice.</li>
+</ol>
+<p>Supporting references: <a href="06_TECHNICAL_ARCHITECTURE_SIMPLIFIED.md">Technical Architecture</a>, <a href="07_FEATURES_AND_DEVELOPMENT_STATUS.md">Feature and Development Status</a>, and <a href="09_PITCH_DECK_CONTENT.md">Pitch Deck Content</a>.</p>
+<h2>Preparation plan</h2>
+<ul>
+<li>First review only implemented features. Do not present planned features as live.</li>
+<li>Rehearse the 2-minute and 3-minute scripts without reading code.</li>
+<li>Start the backend and confirm the database before a live demonstration.</li>
+<li>Use one real student account and one known field/career sample.</li>
+<li>Prepare an explanation for each "currently unavailable" item rather than hiding it.</li>
+<li>Do not present unverified opportunity URLs or sample alumni as trusted real placements.</li>
+</ul></body></html>
