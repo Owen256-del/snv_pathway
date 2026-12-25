@@ -1,1 +1,4 @@
 /backend/.env
+/backend/sql/backup.sql
+/backend/sql/*.backup
+/backend/sql/*.dump
